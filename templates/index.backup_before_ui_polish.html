@@ -1,0 +1,2134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduTech  Adaptive Smart Learning & Course Recommendation</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07101e;--bg2:#0d1a2d;--bg3:#111f33;
+  --card:#132035;--card2:#182840;--card3:#1c2f4a;
+  --b1:#1e3352;--b2:#254060;--b3:#2d4f75;
+  --teal:#00c4a0;--teal2:#00a888;--teal3:#00e8bd;
+  --blue:#3b82f6;--sky:#38bdf8;
+  --amber:#f59e0b;--rose:#f43f5e;--violet:#8b5cf6;
+  --green:#22c55e;
+  --t1:#dde8f5;--t2:#7fa4c8;--t3:#3d5a7a;
+  --gj:rgba(0,196,160,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--t1);overflow-x:hidden;min-height:100vh}
+h1,h2,h3,h4,h5{font-family:'Outfit',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--b3);border-radius:3px}
+
+/* PAGES */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;background:rgba(7,16,30,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.04)}
+.logo{display:flex;align-items:center;gap:9px;cursor:pointer;text-decoration:none;border:none;background:none}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--teal2));display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 0 16px var(--gj)}
+.logo-text{font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;color:var(--t1);letter-spacing:-.4px}
+.logo-text span{color:var(--teal)}
+.nav-r{display:flex;align-items:center;gap:6px}
+.nbtn{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;font-family:'Space Grotesk',sans-serif;cursor:pointer;border:none;background:transparent;color:var(--t2);transition:all .2s}
+.nbtn:hover{background:var(--card);color:var(--t1)}
+.nbtn.primary{background:var(--teal);color:#07101e;font-weight:700;box-shadow:0 2px 14px var(--gj)}
+.nbtn.primary:hover{background:var(--teal3)}
+.nbtn.outline{border:1px solid var(--b2);color:var(--t2)}
+.nbtn.outline:hover{border-color:var(--teal);color:var(--teal)}
+.nav-user-btn{display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:9px;background:var(--card);border:1px solid var(--b1);cursor:pointer;font-size:13px;font-weight:500;font-family:'Space Grotesk',sans-serif;color:var(--t1)}
+.nav-avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--violet));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+
+/* AUTH */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 20px 40px;background:var(--bg);position:relative;overflow:hidden}
+.auth-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(0,196,160,.06),transparent 70%)}
+.auth-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,black 20%,transparent 80%)}
+.auth-card{position:relative;z-index:2;width:100%;max-width:420px;background:var(--card);border:1px solid var(--b2);border-radius:22px;padding:36px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.auth-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--teal),var(--teal2));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 0 28px var(--gj)}
+.auth-title{text-align:center;margin-bottom:26px}
+.auth-title h2{font-size:22px;font-weight:700;margin-bottom:4px}
+.auth-title p{font-size:13px;color:var(--t2)}
+.fg{margin-bottom:14px}
+.fl{display:block;font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.fi{width:100%;padding:11px 14px;background:var(--bg3);border:1.5px solid var(--b1);border-radius:10px;color:var(--t1);font-size:13px;font-family:'Space Grotesk',sans-serif;outline:none;transition:all .2s}
+.fi:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,196,160,.1)}
+.fi.err{border-color:var(--rose)}
+.fi-sel{width:100%;padding:11px 14px;background:var(--bg3);border:1.5px solid var(--b1);border-radius:10px;color:var(--t1);font-size:13px;font-family:'Space Grotesk',sans-serif;outline:none;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233d5a7a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-color:var(--bg3)}
+.fi-sel:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,196,160,.1)}
+.ferr{font-size:11px;color:var(--rose);margin-top:4px;display:none}
+.ferr.on{display:block}
+.amsg{padding:11px 14px;border-radius:9px;font-size:13px;margin-bottom:14px;display:none}
+.amsg.on{display:block}
+.amsg.ok{background:rgba(0,196,160,.1);border:1px solid rgba(0,196,160,.25);color:var(--teal)}
+.amsg.bad{background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.25);color:var(--rose)}
+.auth-btn{width:100%;padding:13px;border-radius:11px;background:var(--teal);color:#07101e;font-size:14px;font-weight:700;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all .25s;margin-top:4px;letter-spacing:.2px;box-shadow:0 4px 18px var(--gj)}
+.auth-btn:hover{background:var(--teal3);transform:translateY(-1px)}
+.auth-switch{text-align:center;margin-top:16px;font-size:13px;color:var(--t2)}
+.auth-switch a{color:var(--teal);cursor:pointer;font-weight:600}
+
+/* DASHBOARD LAYOUT */
+.dash-layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh;padding-top:62px}
+.sidebar{background:var(--bg2);border-right:1px solid var(--b1);padding:20px 14px;position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto}
+.sb-profile{background:var(--card);border:1px solid var(--b1);border-radius:12px;padding:14px;margin-bottom:18px;text-align:center}
+.sb-av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--violet));margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#fff}
+.sb-name{font-size:14px;font-weight:700;margin-bottom:2px}
+.sb-tag{font-size:11px;color:var(--t2)}
+.sb-sec{margin-bottom:24px}
+.sb-lbl{font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:2px;margin-bottom:8px;padding:0 8px}
+.si{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;transition:all .2s;margin-bottom:2px}
+.si:hover{background:var(--card);color:var(--t1)}
+.si.on{background:rgba(0,196,160,.1);color:var(--teal);border:1px solid rgba(0,196,160,.14)}
+.si-ico{width:16px;text-align:center;flex-shrink:0;font-size:14px}
+.dash-main{padding:28px 32px;background:var(--bg)}
+
+/* DASH VIEWS */
+.dv{display:none}
+.dv.on{display:block}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.sc{background:var(--card);border:1px solid var(--b1);border-radius:13px;padding:16px 18px}
+.sc .sn{font-family:'Outfit',sans-serif;font-size:26px;font-weight:700;margin-bottom:2px}
+.sc .sl{font-size:11px;color:var(--t2)}
+.sc .si2{font-size:20px;margin-bottom:7px}
+
+/* SECTION HDR */
+.sh-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sh-title{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700}
+.sh-link{font-size:12px;color:var(--teal);cursor:pointer;font-weight:500}
+
+/* COURSE CARDS */
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:13px}
+.cc{background:var(--card);border:1px solid var(--b1);border-radius:14px;padding:17px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.cc:hover{transform:translateY(-3px);border-color:var(--b2);box-shadow:0 10px 32px rgba(0,0,0,.28)}
+.cc-cat{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:9px}
+.cc-title{font-size:14px;font-weight:700;margin-bottom:5px;line-height:1.3}
+.cc-desc{font-size:12px;color:var(--t2);line-height:1.5;margin-bottom:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cc-foot{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--t3)}
+.cc-diff{padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700}
+.cc-match{position:absolute;top:11px;right:11px;background:rgba(0,196,160,.1);color:var(--teal);border:1px solid rgba(0,196,160,.2);padding:2px 7px;border-radius:100px;font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.enroll-btn{margin-top:11px;width:100%;padding:8px;border-radius:7px;background:rgba(0,196,160,.1);border:1px solid rgba(0,196,160,.2);color:var(--teal);font-size:12px;font-weight:600;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all .2s}
+.enroll-btn:hover{background:var(--teal);color:var(--bg)}
+.enroll-btn.done{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.2);color:var(--green);cursor:default;pointer-events:none}
+
+/* FORM FIELDS */
+.fg2{margin-bottom:14px}
+.fl2{display:block;font-size:10px;font-weight:700;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.fi2{width:100%;padding:10px 12px;background:var(--bg3);border:1.5px solid var(--b1);border-radius:9px;color:var(--t1);font-size:13px;font-family:'Space Grotesk',sans-serif;outline:none;transition:all .2s}
+.fi2:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,196,160,.08)}
+.fsel2{width:100%;padding:10px 12px;background:var(--bg3);border:1.5px solid var(--b1);border-radius:9px;color:var(--t1);font-size:13px;font-family:'Space Grotesk',sans-serif;outline:none;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233d5a7a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-color:var(--bg3)}
+.fsel2:focus{border-color:var(--teal)}
+.fta{width:100%;padding:10px 12px;background:var(--bg3);border:1.5px solid var(--b1);border-radius:9px;color:var(--t1);font-size:13px;font-family:'Space Grotesk',sans-serif;outline:none;resize:vertical;min-height:70px;line-height:1.6}
+.fta:focus{border-color:var(--teal)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{padding:5px 11px;border-radius:100px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid var(--b1);background:var(--bg3);color:var(--t2);transition:all .2s}
+.chip:hover,.chip.on{background:rgba(0,196,160,.1);border-color:var(--teal);color:var(--teal)}
+.abtn{width:100%;padding:12px;border-radius:10px;background:var(--teal);color:var(--bg);border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all .25s;box-shadow:0 3px 14px var(--gj)}
+.abtn:hover{background:var(--teal3);transform:translateY(-1px)}
+.abtn:disabled{opacity:.4;pointer-events:none;transform:none}
+.sbtn{padding:8px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'Space Grotesk',sans-serif;transition:all .2s}
+.sbtn-t{background:var(--teal);color:var(--bg);box-shadow:0 2px 10px var(--gj)}
+.sbtn-t:hover{background:var(--teal3)}
+.sbtn-o{background:transparent;border:1px solid var(--b2)!important;color:var(--t2)}
+.sbtn-o:hover{border-color:var(--teal)!important;color:var(--teal)}
+
+/* PLATFORM TABS */
+.ptabs{display:flex;gap:3px;background:var(--card3);border:1px solid var(--b1);border-radius:12px;padding:4px;width:fit-content;margin-bottom:26px}
+.ptab{padding:8px 17px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--t2);font-family:'Space Grotesk',sans-serif;transition:all .2s;display:flex;align-items:center;gap:6px}
+.ptab.on{background:var(--teal);color:var(--bg);box-shadow:0 2px 12px var(--gj)}
+.ptab:not(.on):hover{background:var(--card);color:var(--t1)}
+.tpanel{display:none;animation:fuv .3s ease}
+.tpanel.on{display:block}
+@keyframes fuv{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/*  LEARN PAGE  */
+.learn-grid{display:grid;grid-template-columns:1fr 370px;gap:16px;align-items:start}
+.video-card{background:var(--bg2);border:1px solid var(--b1);border-radius:15px;overflow:hidden}
+.video-hdr{padding:13px 16px;border-bottom:1px solid var(--b1);display:flex;align-items:center;justify-content:space-between}
+.video-hdr h3{font-size:14px;font-weight:700;margin-bottom:2px}
+.video-hdr p{font-size:11px;color:var(--t2)}
+/* FIXED: aspect-ratio container, no flex/grid inside */
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.video-ph{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .3s;z-index:2}
+.video-ph.hide{display:none}
+.play-btn{width:58px;height:58px;border-radius:50%;background:var(--teal);color:var(--bg);border:none;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 32px var(--gj);transition:all .2s}
+.play-btn:hover{transform:scale(1.1);background:var(--teal3)}
+.video-ph p{font-size:12px;color:var(--t2);text-align:center;max-width:200px;line-height:1.5}
+.video-sel-row{padding:11px 14px;border-top:1px solid var(--b1);display:flex;gap:8px}
+.video-sel-row .fsel2{flex:1}
+
+/*  CAMERA PANEL  */
+.cam-panel{background:var(--card);border:1px solid var(--b1);border-radius:15px;overflow:hidden}
+.cam-hdr{padding:13px 16px;border-bottom:1px solid var(--b1);display:flex;align-items:center;justify-content:space-between}
+.cam-hdr h3{font-size:14px;font-weight:700}
+.live-pill{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:100px;border:1px solid var(--b1);background:var(--bg3);color:var(--t3);transition:all .3s}
+.live-pill .lp-dot{width:6px;height:6px;border-radius:50%;background:var(--t3);transition:all .3s}
+.live-pill.live{color:var(--rose);border-color:rgba(244,63,94,.25);background:rgba(244,63,94,.07)}
+.live-pill.live .lp-dot{background:var(--rose);box-shadow:0 0 6px var(--rose);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.cam-body{padding:13px}
+
+/* CAMERA VIEWPORT  FIXED LAYOUT */
+.cam-viewport{
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  background:#000;
+  border-radius:11px;
+  overflow:hidden;
+  border:1.5px solid var(--b2);
+  margin-bottom:11px;
+}
+/* The actual video/canvas fills the viewport absolutely */
+#camVideo{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  border-radius:9px;
+  transform:scaleX(-1);
+  display:none;
+}
+#camVideo.on{display:block}
+/* Simulation canvas */
+#simCanvas{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  border-radius:9px;
+  display:none;
+}
+#simCanvas.on{display:block}
+/* Idle overlay */
+.cam-idle-overlay{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;color:var(--t3);text-align:center;
+  background:rgba(7,16,30,.9);border-radius:9px;
+  z-index:5;transition:opacity .3s;
+}
+.cam-idle-overlay.hide{display:none}
+.cam-idle-overlay svg{width:42px;height:42px;opacity:.3}
+.cam-idle-overlay p{font-size:12px;max-width:140px;line-height:1.5}
+/* Face detection box */
+#faceBox{position:absolute;border:2px solid var(--teal);border-radius:4px;box-shadow:0 0 10px rgba(0,196,160,.45);display:none;z-index:10;transition:all .15s;pointer-events:none}
+#faceBox.on{display:block}
+#faceStateBadge{position:absolute;top:10px;left:10px;z-index:16;padding:4px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.7px;background:rgba(61,90,122,.3);border:1px solid var(--b1);color:var(--t2);display:none}
+#faceStateBadge.on{display:inline-flex;align-items:center;gap:6px}
+#faceStateBadge.active{background:rgba(0,196,160,.14);border-color:rgba(0,196,160,.35);color:var(--teal)}
+#faceStateBadge.inactive{background:rgba(244,63,94,.14);border-color:rgba(244,63,94,.35);color:var(--rose)}
+/* Scan line */
+#scanLine{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--teal),transparent);opacity:.65;display:none;z-index:8;animation:scan 2.5s linear infinite}
+#scanLine.on{display:block}
+@keyframes scan{from{top:0}to{top:100%}}
+/* Camera status bar */
+.cam-bar{position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:rgba(7,16,30,.85);backdrop-filter:blur(6px);display:none;align-items:center;gap:6px;font-size:11px;z-index:15;border-radius:0 0 9px 9px}
+.cam-bar.on{display:flex}
+.cbdot{width:7px;height:7px;border-radius:50%;background:var(--t3);flex-shrink:0;transition:all .3s}
+.cbdot.green{background:var(--teal);box-shadow:0 0 6px var(--teal)}
+.cbdot.red{background:var(--rose);box-shadow:0 0 6px var(--rose)}
+.cbdot.amber{background:var(--amber);box-shadow:0 0 6px var(--amber)}
+#cbTxt{color:var(--t2);font-size:11px}
+
+/* TIMER */
+.timer-box{background:rgba(0,196,160,.06);border:1px solid rgba(0,196,160,.15);border-radius:9px;padding:11px;text-align:center;margin-bottom:10px;display:none}
+.timer-box.on{display:block}
+.timer-val{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:500;color:var(--teal);letter-spacing:3px;transition:color .3s}
+.timer-lbl{font-size:9px;color:var(--t3);margin-top:2px;text-transform:uppercase;letter-spacing:1px}
+
+/* SCORE RING */
+.score-sec{display:none;margin-bottom:10px}
+.score-sec.on{display:block}
+.ring-area{display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.ring-wrap{position:relative;width:100px;height:100px;flex-shrink:0}
+.ring-wrap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-num{font-family:'Outfit',sans-serif;font-size:26px;font-weight:700;line-height:1;transition:color .3s}
+.ring-lbl{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;margin-top:1px}
+
+/* CHART */
+.chart-wrap{height:78px;background:var(--bg3);border-radius:9px;overflow:hidden;margin-bottom:9px;border:1px solid var(--b1)}
+.chart-wrap svg{width:100%;height:100%}
+
+/* MINI METRICS */
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px}
+.mm{background:var(--bg3);border-radius:8px;padding:9px;border:1px solid var(--b1);text-align:center}
+.mm .mv{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;margin-bottom:1px}
+.mm .ml{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px}
+
+/* DISTRACTION LOG */
+.dlog{background:var(--bg3);border-radius:8px;border:1px solid var(--b1);max-height:95px;overflow-y:auto;display:none}
+.dlog.on{display:block}
+.dlog-hdr{padding:5px 9px 3px;font-size:9px;font-weight:700;color:var(--t3);letter-spacing:1px;text-transform:uppercase}
+.dlog-row{display:flex;align-items:center;gap:6px;padding:4px 9px;border-top:1px solid var(--b1);font-size:11px;color:var(--t2)}
+.dl-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+
+/* ALERT */
+.alert-strip{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:950;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:600;display:none;align-items:center;gap:8px;box-shadow:0 6px 28px rgba(0,0,0,.4);white-space:nowrap;animation:asp .3s ease}
+.alert-strip.on{display:flex}
+@keyframes asp{from{opacity:0;top:60px}to{opacity:1;top:70px}}
+.as-warn{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:var(--amber)}
+.as-danger{background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.35);color:var(--rose)}
+
+/* PERMISSION MODAL */
+.modal-bg{position:fixed;inset:0;z-index:1000;background:rgba(4,10,18,.9);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center}
+.modal-bg.on{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--b2);border-radius:21px;padding:34px;max-width:388px;width:92%;animation:mpop .3s ease}
+@keyframes mpop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+.mi{font-size:46px;display:block;text-align:center;margin-bottom:12px}
+.modal-box h3{font-size:20px;font-weight:700;text-align:center;margin-bottom:8px}
+.modal-box p{font-size:13px;color:var(--t2);text-align:center;line-height:1.7;margin-bottom:16px}
+.modal-list{background:var(--bg3);border:1px solid var(--b1);border-radius:9px;padding:11px 13px;margin-bottom:18px}
+.ml-row{font-size:12px;color:var(--t2);padding:3px 0;display:flex;align-items:center;gap:7px}
+.modal-btns{display:flex;gap:9px;justify-content:center}
+.mbt-a{padding:11px 26px;border-radius:9px;background:var(--teal);color:var(--bg);font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all .2s;box-shadow:0 3px 12px var(--gj)}
+.mbt-a:hover{background:var(--teal3)}
+.mbt-d{padding:11px 18px;border-radius:9px;background:transparent;color:var(--t2);font-size:13px;border:1px solid var(--b2);cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all .2s}
+.mbt-d:hover{background:var(--bg3)}
+
+/* QUIZ */
+.quiz-layout{display:grid;grid-template-columns:1fr 255px;gap:16px;align-items:start}
+.quiz-card{background:var(--card);border:1px solid var(--b1);border-radius:15px;padding:24px}
+.qprog{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.qtrack{flex:1;height:4px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.qfill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal3));border-radius:3px;transition:width .4s}
+.qcount{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);white-space:nowrap}
+.qtag{display:inline-block;padding:3px 9px;border-radius:5px;font-size:10px;font-weight:700;background:rgba(139,92,246,.1);color:var(--violet);border:1px solid rgba(139,92,246,.2);margin-bottom:11px}
+.qtext{font-size:17px;font-weight:700;line-height:1.4;margin-bottom:16px}
+.qopts{display:grid;gap:7px}
+.qopt{width:100%;padding:11px 14px;background:var(--bg3);border:1.5px solid var(--b1);border-radius:9px;color:var(--t1);font-size:13px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;transition:all .18s}
+.qopt:hover{border-color:var(--teal);background:rgba(0,196,160,.05)}
+.qopt.sel{border-color:var(--teal);background:rgba(0,196,160,.08)}
+.qopt.correct{border-color:var(--green);background:rgba(34,197,94,.1);color:var(--green)}
+.qopt.wrong{border-color:var(--rose);background:rgba(244,63,94,.08);color:var(--rose)}
+.qletter{width:24px;height:24px;border-radius:50%;background:var(--b1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;font-family:'JetBrains Mono',monospace}
+.qnav{display:flex;justify-content:space-between;margin-top:16px;align-items:center}
+.quiz-side{background:var(--card);border:1px solid var(--b1);border-radius:15px;padding:16px;position:sticky;top:78px}
+.qdots{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:9px}
+.qdot{width:27px;height:27px;border-radius:6px;background:var(--bg3);border:1px solid var(--b1);display:flex;align-items:center;justify-content:center;font-size:10px;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .18s}
+.qdot.done{background:rgba(0,196,160,.1);border-color:var(--teal);color:var(--teal)}
+.qdot.cur{background:var(--teal);color:var(--bg)}
+
+/* RESULTS */
+.res-card{background:var(--card);border:1px solid var(--b1);border-radius:16px;padding:30px;text-align:center;max-width:640px;margin:0 auto}
+.res-ring{width:136px;height:136px;position:relative;margin:0 auto 15px}
+.res-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.res-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.res-score{font-family:'Outfit',sans-serif;font-size:38px;font-weight:700}
+.res-lbl2{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px}
+.res-badge{display:inline-block;padding:5px 14px;border-radius:100px;font-size:13px;font-weight:700;margin-bottom:8px}
+.res-msg{font-size:13px;color:var(--t2);max-width:420px;margin:0 auto 18px;line-height:1.7}
+.gap-box{background:rgba(244,63,94,.07);border:1px solid rgba(244,63,94,.16);border-radius:9px;padding:11px;margin-bottom:13px}
+.gap-lbl{font-size:11px;font-weight:700;color:var(--rose);margin-bottom:6px}
+.gap-chips{display:flex;gap:6px;flex-wrap:wrap}
+.gap-chip{padding:3px 9px;border-radius:100px;font-size:11px;font-weight:600;background:rgba(244,63,94,.1);color:var(--rose);border:1px solid rgba(244,63,94,.2)}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;text-align:left;margin:14px 0}
+.tg-row{background:var(--bg3);border:1px solid var(--b1);border-radius:7px;padding:8px 11px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+
+/* ADAPTIVE */
+.adapt-hdr{background:linear-gradient(135deg,rgba(0,196,160,.07),rgba(59,130,246,.04));border:1px solid rgba(0,196,160,.13);border-radius:14px;padding:20px;margin-bottom:20px;display:flex;align-items:center;gap:18px}
+.adapt-ring-wrap{position:relative;width:66px;height:66px;flex-shrink:0}
+.adapt-ring-wrap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.adapt-ring-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.adapt-ring-num{font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;color:var(--teal)}
+.adapt-info h3{font-size:15px;font-weight:700;margin-bottom:3px}
+.adapt-info p{font-size:12px;color:var(--t2);line-height:1.6}
+.adapt-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.apill{padding:3px 9px;border-radius:100px;font-size:11px;font-weight:600}
+.adapt-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.adapt-c{background:var(--card);border:1px solid var(--b1);border-radius:12px;padding:14px;position:relative;overflow:hidden;cursor:pointer;transition:all .25s}
+.adapt-c::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--teal),var(--blue))}
+.adapt-c:hover{transform:translateY(-2px);border-color:var(--b2)}
+.adapt-c h4{font-size:13px;font-weight:700;margin-bottom:4px}
+.adapt-reason{font-size:11px;color:var(--t2);line-height:1.5;margin-top:5px;font-style:italic}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--card2);border:1px solid var(--b2);border-radius:10px;padding:11px 16px;font-size:13px;color:var(--t1);box-shadow:0 8px 32px rgba(0,0,0,.5);transform:translateY(70px);opacity:0;transition:all .3s;z-index:9000;max-width:260px}
+.toast.on{transform:translateY(0);opacity:1}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 48px 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 65% 45%,rgba(0,196,160,.07),transparent 65%),radial-gradient(ellipse 45% 45% at 5% 80%,rgba(59,130,246,.04),transparent 60%)}
+.hero-grid{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(ellipse 55% 75% at 60% 40%,black 15%,transparent 80%)}
+.hero-c{position:relative;z-index:2;max-width:620px}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:100px;background:rgba(0,196,160,.08);border:1px solid rgba(0,196,160,.22);font-size:11px;font-weight:700;color:var(--teal);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 7px var(--teal);animation:pls 2s infinite}
+@keyframes pls{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(32px,5.5vw,66px);font-weight:800;line-height:1.04;letter-spacing:-2px;margin-bottom:16px}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--teal),var(--teal3) 50%,#a8f7e8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:15px;color:var(--t2);line-height:1.75;max-width:440px;margin-bottom:28px}
+.hero-btns{display:flex;gap:11px}
+.hero-stats{display:flex;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--b1)}
+.hs-n{font-family:'Outfit',sans-serif;font-size:22px;font-weight:700;color:var(--teal)}
+.hs-l{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}
+
+/* HOW */
+.how-sec{padding:76px 48px;background:var(--bg2)}
+.how-inner{max-width:1080px;margin:0 auto}
+.stag{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:7px}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:40px;background:var(--b1);border-radius:16px;overflow:hidden;border:1px solid var(--b1)}
+.ps{background:var(--card);padding:22px 18px;transition:background .3s;position:relative}
+.ps:hover{background:var(--card2)}
+.ps:not(:last-child)::after{content:'';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:17px;color:var(--t3);z-index:5}
+.pn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);margin-bottom:10px;letter-spacing:1px}
+.pico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px}
+.ps h4{font-size:13px;font-weight:700;margin-bottom:5px}
+.ps p{font-size:11px;color:var(--t2);line-height:1.6}
+.pchip{margin-top:9px;display:inline-block;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--t3);background:var(--bg3)}
+
+/* Category colours */
+.cat-ai{background:rgba(139,92,246,.13);color:#c4b5fd}
+.cat-prog{background:rgba(56,189,248,.13);color:var(--sky)}
+.cat-data{background:rgba(0,196,160,.13);color:var(--teal)}
+.cat-web{background:rgba(245,158,11,.13);color:var(--amber)}
+.cat-math{background:rgba(244,63,94,.13);color:var(--rose)}
+.cat-other{background:rgba(61,90,122,.2);color:var(--t3)}
+.diff-b{background:rgba(0,196,160,.1);color:var(--teal)}
+.diff-i{background:rgba(245,158,11,.1);color:var(--amber)}
+.diff-a{background:rgba(244,63,94,.1);color:var(--rose)}
+
+/* Loaders */
+.ldots{display:flex;gap:5px;justify-content:center;padding:32px}
+.ldots span{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:dotb .9s ease infinite}
+.ldots span:nth-child(2){animation-delay:.15s}
+.ldots span:nth-child(3){animation-delay:.3s}
+@keyframes dotb{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.empty-h{text-align:center;padding:40px 20px;color:var(--t3)}
+.empty-h .ei{font-size:38px;margin-bottom:8px}
+.empty-h p{font-size:13px;line-height:1.6}
+
+/* Progress bar */
+.pb{height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-top:5px}
+.pbf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--teal3));transition:width .5s}
+
+@media(max-width:900px){
+  nav{padding:0 16px}
+  .hero{padding:80px 18px 48px}
+  .how-sec{padding:56px 18px}
+  .pipe{grid-template-columns:1fr 1fr}
+  .ps:nth-child(2)::after,.ps:nth-child(4)::after{display:none}
+  .dash-layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .dash-main{padding:16px}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .learn-grid,.quiz-layout{grid-template-columns:1fr}
+  .adapt-grid,.topic-grid{grid-template-columns:1fr}
+  .mini-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!--  CAMERA PERMISSION MODAL  -->
+<div class="modal-bg" id="camModal">
+  <div class="modal-box">
+    <span class="mi"></span>
+    <h3>Enable Attention Monitoring</h3>
+    <p>EduTech uses your camera to monitor focus during the video. Your footage is <strong>never recorded or uploaded</strong>  all processing is local.</p>
+    <div class="modal-list">
+      <div class="ml-row"><span style="color:var(--teal)"></span>Face presence detection</div>
+      <div class="ml-row"><span style="color:var(--teal)"></span>Head movement & distraction tracking</div>
+      <div class="ml-row"><span style="color:var(--teal)"></span>10-minute live session with real-time chart</div>
+      <div class="ml-row"><span style="color:var(--rose)"></span>No recording. No upload. 100% private.</div>
+    </div>
+    <div class="modal-btns">
+      <button class="mbt-a" onclick="grantCamera()">Allow Camera</button>
+      <button class="mbt-d" onclick="closeModal()">Not Now</button>
+    </div>
+  </div>
+</div>
+
+<!--  ALERT STRIP  -->
+<div class="alert-strip" id="alertStrip"></div>
+
+<!--  TOAST  -->
+<div class="toast" id="toast"></div>
+
+<!--  NAV  -->
+<nav>
+  <button class="logo" onclick="gotoPage('home')">
+    <div class="logo-mark"></div>
+    <span class="logo-text">Edu<span>Tech</span></span>
+  </button>
+  <div class="nav-r" id="navGuest">
+    <button class="nbtn" onclick="gotoPage('home')">Home</button>
+    <button class="nbtn" onclick="scrollHow()">How It Works</button>
+    <button class="nbtn outline" onclick="gotoPage('login')">Log In</button>
+    <button class="nbtn primary" onclick="gotoPage('register')">Get Started</button>
+  </div>
+  <div class="nav-r" id="navAuth" style="display:none">
+    <button class="nbtn" onclick="showView('courses')">Courses</button>
+    <button class="nbtn" onclick="showView('learn')">Learn</button>
+    <button class="nbtn" onclick="showView('quiz')">Quiz</button>
+    <button class="nav-user-btn" onclick="showView('profile')">
+      <div class="nav-avatar" id="navAv">?</div>
+      <span id="navName">User</span>
+    </button>
+  </div>
+</nav>
+
+<!-- 
+     PAGE: HOME
+ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-c">
+      <div class="hero-badge"><span class="pulse"></span>Adaptive Smart Learning</div>
+      <h1>Learn Smarter.<br><em>Adapt Faster.</em><br>Grow Better.</h1>
+      <p>EduTech combines AI course recommendations, real-time webcam attention monitoring, and quiz-based gap analysis to build a learning path that truly adapts to you.</p>
+      <div class="hero-btns">
+        <button class="sbtn sbtn-t" style="padding:13px 24px;font-size:14px" onclick="gotoPage('register')"> Start Learning Free</button>
+        <button class="sbtn sbtn-o" style="padding:13px 20px;font-size:14px;border:1px solid var(--b2)" onclick="scrollHow()">How It Works</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hs-n">30+</div><div class="hs-l">Courses</div></div>
+        <div><div class="hs-n">TF-IDF</div><div class="hs-l">AI Engine</div></div>
+        <div><div class="hs-n">10-min</div><div class="hs-l">Live Monitor</div></div>
+        <div><div class="hs-n">100%</div><div class="hs-l">Adaptive</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-sec" id="howSec">
+    <div class="how-inner">
+      <div class="stag">System Pipeline</div>
+      <h2 style="font-family:Outfit,sans-serif;font-size:clamp(22px,3.5vw,40px);font-weight:700;letter-spacing:-1px;margin-bottom:10px">How EduTech Adapts to You</h2>
+      <p style="font-size:14px;color:var(--t2);max-width:480px;line-height:1.75">Four AI-powered modules that work together to create a genuinely personalised learning experience.</p>
+      <div class="pipe">
+        <div class="ps"><div class="pn">01/04</div><div class="pico" style="background:rgba(56,189,248,.1)"></div><h4>AI Course Matching</h4><p>TF-IDF vectorisation + cosine similarity finds your best-fit courses from natural language input.</p><span class="pchip">TF-IDF  cosine_sim</span></div>
+        <div class="ps"><div class="pn">02/04</div><div class="pico" style="background:rgba(0,196,160,.1)"></div><h4>Live Attention Tracking</h4><p>Watch a course video while your webcam monitors face presence, head movement and distractions over 10 minutes.</p><span class="pchip">MediaPipe  EAR  Motion</span></div>
+        <div class="ps"><div class="pn">03/04</div><div class="pico" style="background:rgba(139,92,246,.1)"></div><h4>Quiz & Gap Analysis</h4><p>Post-course quiz classifies performance into 5 tiers and identifies exact topic gaps.</p><span class="pchip">Gap Detection  pandas</span></div>
+        <div class="ps"><div class="pn">04/04</div><div class="pico" style="background:rgba(245,158,11,.1)"></div><h4>Adaptive Recommendations</h4><p>Attention (40%) + quiz (60%) scores drive corrective or advanced course selection.</p><span class="pchip">Weighted Fusion  Adaptive ML</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:var(--bg2);border-top:1px solid var(--b1);padding:32px;text-align:center">
+    <div style="font-family:Outfit,sans-serif;font-size:16px;font-weight:700;margin-bottom:4px">EduTech <span style="color:var(--teal)">Adaptive Smart Learning</span></div>
+    <p style="font-size:12px;color:var(--t3)">AI course recommendation  Real-time attention monitoring  Adaptive learning paths</p>
+  </footer>
+</div>
+
+<!-- 
+     PAGE: REGISTER
+ -->
+<div class="page" id="page-register">
+  <div class="auth-wrap">
+    <div class="auth-bg"></div><div class="auth-dots"></div>
+    <div class="auth-card">
+      <div class="auth-icon"></div>
+      <div class="auth-title"><h2>Create Account</h2><p>Join EduTech and start your adaptive learning journey</p></div>
+      <div class="amsg" id="regMsg"></div>
+      <div class="fg">
+        <label class="fl">Full Name</label>
+        <input class="fi" id="regName" type="text" placeholder="Your full name">
+        <div class="ferr" id="regNameErr">Please enter your name</div>
+      </div>
+      <div class="fg">
+        <label class="fl">Email Address</label>
+        <input class="fi" id="regEmail" type="email" placeholder="you@email.com">
+        <div class="ferr" id="regEmailErr">Enter a valid email address</div>
+      </div>
+      <div class="fg">
+        <label class="fl">Password</label>
+        <input class="fi" id="regPass" type="password" placeholder="Min. 6 characters">
+        <div class="ferr" id="regPassErr">Password must be at least 6 characters</div>
+      </div>
+      <div class="fg">
+        <label class="fl">Learning Interests</label>
+        <input class="fi" id="regInterests" type="text" placeholder="e.g. Machine Learning, Python, Web Dev">
+      </div>
+      <div class="fg">
+        <label class="fl">Current Skill Level</label>
+        <select class="fi-sel" id="regLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+      </div>
+      <button class="auth-btn" onclick="doRegister()">Create Account</button>
+      <div class="auth-switch">Already have an account? <a onclick="gotoPage('login')">Log In</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- 
+     PAGE: LOGIN
+ -->
+<div class="page" id="page-login">
+  <div class="auth-wrap">
+    <div class="auth-bg"></div><div class="auth-dots"></div>
+    <div class="auth-card">
+      <div class="auth-icon"></div>
+      <div class="auth-title"><h2>Welcome Back</h2><p>Log in to continue learning</p></div>
+      <div class="amsg" id="loginMsg"></div>
+      <div class="fg">
+        <label class="fl">Email Address</label>
+        <input class="fi" id="loginEmail" type="email" placeholder="you@email.com">
+        <div class="ferr" id="loginEmailErr">Enter a valid email</div>
+      </div>
+      <div class="fg">
+        <label class="fl">Password</label>
+        <input class="fi" id="loginPass" type="password" placeholder="Your password">
+        <div class="ferr" id="loginPassErr">Enter your password</div>
+      </div>
+      <div style="text-align:right;margin-bottom:13px"><span style="font-size:12px;color:var(--teal);cursor:pointer">Forgot password?</span></div>
+      <button class="auth-btn" onclick="doLogin()">Log In</button>
+      <div style="margin:12px 0;display:flex;align-items:center;gap:9px"><div style="flex:1;height:1px;background:var(--b1)"></div><span style="font-size:11px;color:var(--t3)">or use demo</span><div style="flex:1;height:1px;background:var(--b1)"></div></div>
+      <div style="background:var(--bg3);border:1px solid var(--b1);border-radius:9px;padding:10px;font-size:12px;color:var(--t2);text-align:center;margin-bottom:4px">
+        <strong style="color:var(--t1)">Demo account:</strong> demo@edutech.com / demo123
+      </div>
+      <div class="auth-switch">Don't have an account? <a onclick="gotoPage('register')">Sign Up</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- 
+     PAGE: DASHBOARD
+ -->
+<div class="page" id="page-dashboard">
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <div class="sb-profile">
+        <div class="sb-av" id="sbAv">?</div>
+        <div class="sb-name" id="sbName">User</div>
+        <div class="sb-tag" id="sbLevel">Beginner</div>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-lbl">Main</div>
+        <div class="si on" id="si-dashboard" onclick="showView('dashboard')"><span class="si-ico"></span>Dashboard</div>
+        <div class="si" id="si-courses" onclick="showView('courses')"><span class="si-ico"></span>Course Finder</div>
+        <div class="si" id="si-enrolled" onclick="showView('enrolled')"><span class="si-ico"></span>My Courses</div>
+        <div class="si" id="si-learn" onclick="showView('learn')"><span class="si-ico"></span>Learn & Monitor</div>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-lbl">Evaluate</div>
+        <div class="si" id="si-quiz" onclick="showView('quiz')"><span class="si-ico"></span>Quiz</div>
+        <div class="si" id="si-adaptive" onclick="showView('adaptive')"><span class="si-ico"></span>Adaptive Learning</div>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-lbl">Account</div>
+        <div class="si" id="si-profile" onclick="showView('profile')"><span class="si-ico"></span>Profile</div>
+        <div class="si" onclick="doLogout()" style="color:var(--rose)"><span class="si-ico"></span>Log Out</div>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+
+      <!-- DASHBOARD -->
+      <div class="dv on" id="dv-dashboard">
+        <div style="margin-bottom:20px">
+          <h2 style="font-size:21px;font-weight:700;margin-bottom:3px">Welcome back, <span id="dashName" style="color:var(--teal)">User</span> </h2>
+          <p style="font-size:13px;color:var(--t2)">Your learning overview</p>
+        </div>
+        <div class="stats-row">
+          <div class="sc"><div class="si2"></div><div class="sn" style="color:var(--teal)" id="stEnrolled">0</div><div class="sl">Enrolled Courses</div></div>
+          <div class="sc"><div class="si2"></div><div class="sn" style="color:var(--sky)" id="stAttn">--</div><div class="sl">Attention Score</div></div>
+          <div class="sc"><div class="si2"></div><div class="sn" style="color:var(--violet)" id="stQuiz">--</div><div class="sl">Quiz Score</div></div>
+          <div class="sc"><div class="si2"></div><div class="sn" style="color:var(--amber)" id="stRecs">0</div><div class="sl">Recommendations</div></div>
+        </div>
+        <div class="sh-row"><div class="sh-title">Recommended For You</div><span class="sh-link" onclick="showView('courses')">See All </span></div>
+        <div id="dashRecs"><div class="ldots"><span></span><span></span><span></span></div></div>
+        <div style="margin-top:24px">
+          <div class="sh-row"><div class="sh-title">Your Progress</div></div>
+          <div id="dashProgress"></div>
+        </div>
+      </div>
+
+      <!-- COURSE FINDER -->
+      <div class="dv" id="dv-courses">
+        <h2 style="font-size:21px;font-weight:700;margin-bottom:18px">Course Finder</h2>
+        <div style="display:grid;grid-template-columns:272px 1fr;gap:16px;align-items:start">
+          <div style="background:var(--card);border:1px solid var(--b1);border-radius:14px;padding:20px;position:sticky;top:78px">
+            <h3 style="font-size:14px;font-weight:700;margin-bottom:3px">Find Courses</h3>
+            <p style="font-size:11px;color:var(--t2);margin-bottom:14px;line-height:1.5">Describe your interests  AI matches using TF-IDF similarity.</p>
+            <div class="fg2">
+              <label class="fl2">Your Interests</label>
+              <textarea class="fta" id="interestsTxt" placeholder="e.g. machine learning python...">machine learning python data science</textarea>
+            </div>
+            <div class="fg2">
+              <label class="fl2">Quick Topics</label>
+              <div class="chips">
+                <span class="chip on" onclick="toggleChip(this,'machine learning')"> ML</span>
+                <span class="chip on" onclick="toggleChip(this,'python')"> Python</span>
+                <span class="chip on" onclick="toggleChip(this,'data science')"> Data</span>
+                <span class="chip" onclick="toggleChip(this,'web development')"> Web</span>
+                <span class="chip" onclick="toggleChip(this,'deep learning')"> Deep Learning</span>
+                <span class="chip" onclick="toggleChip(this,'algorithms')"> Algorithms</span>
+                <span class="chip" onclick="toggleChip(this,'cloud aws')"> Cloud</span>
+                <span class="chip" onclick="toggleChip(this,'cybersecurity')"> Security</span>
+              </div>
+            </div>
+            <div class="fg2">
+              <label class="fl2">Difficulty</label>
+              <select class="fsel2" id="diffFilter"><option value="">All Levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+            </div>
+            <button class="abtn" onclick="runSearch()"> Search Courses</button>
+          </div>
+          <div id="searchResults"><div class="empty-h"><div class="ei"></div><p>Enter your interests and click <strong>Search Courses</strong> to find AI-matched courses using TF-IDF cosine similarity.</p></div></div>
+        </div>
+      </div>
+
+      <!-- MY COURSES -->
+      <div class="dv" id="dv-enrolled">
+        <h2 style="font-size:21px;font-weight:700;margin-bottom:18px">My Courses</h2>
+        <div id="enrolledGrid"><div class="empty-h"><div class="ei"></div><p>No enrollments yet.<br>Visit <strong>Course Finder</strong> to get started.</p></div></div>
+      </div>
+
+      <!-- LEARN & MONITOR -->
+      <div class="dv" id="dv-learn">
+        <h2 style="font-size:21px;font-weight:700;margin-bottom:18px">Learn & Attention Monitor</h2>
+        <div class="learn-grid">
+
+          <!-- Video -->
+          <div class="video-card">
+            <div class="video-hdr">
+              <div>
+                <h3 id="vidTitle">Select a Course</h3>
+                <p id="vidCat">Choose a course video to watch</p>
+              </div>
+            </div>
+            <div class="video-frame">
+              <iframe id="vidIframe" allowfullscreen allow="autoplay;encrypted-media"></iframe>
+              <div class="video-ph" id="videoPh">
+                <button class="play-btn" onclick="playVideo()"></button>
+                <p>Select a course below, then press play</p>
+              </div>
+            </div>
+            <div class="video-sel-row">
+              <select class="fsel2" id="vidSel" onchange="onVidChange(this.value)">
+                <option value=""> Select a course video </option>
+                <option value="C003|https://www.youtube.com/embed/aircAruvnKk?autoplay=1">ML / Neural Networks  3Blue1Brown</option>
+                <option value="C001|https://www.youtube.com/embed/PkZNo7MFNFg?autoplay=1">Python Full Course  FreeCodeCamp</option>
+                <option value="C004|https://www.youtube.com/embed/7eh4d6sabA0?autoplay=1">Deep Learning Introduction</option>
+                <option value="C005|https://www.youtube.com/embed/vmEHCJofslg?autoplay=1">Pandas Data Analysis</option>
+                <option value="C008|https://www.youtube.com/embed/qz0aGYrrlhU?autoplay=1">HTML & CSS Full Course</option>
+                <option value="C026|https://www.youtube.com/embed/8hly31xKli0?autoplay=1">Algorithms & Data Structures</option>
+              </select>
+              <button class="sbtn sbtn-t" onclick="playVideo()"> Play</button>
+            </div>
+            <div style="padding:11px 14px;margin:0;background:rgba(0,196,160,.05);border-top:1px solid var(--b1)">
+              <p style="font-size:11px;color:var(--t2);line-height:1.6">
+                <strong style="color:var(--teal)">How to use:</strong> Select and play a course video, then click <em>Enable Camera</em> on the right to start the 10-minute attention monitoring session.
+              </p>
+            </div>
+          </div>
+
+          <!-- Camera Monitor -->
+          <div class="cam-panel">
+            <div class="cam-hdr">
+              <h3>Attention Monitor</h3>
+              <div class="live-pill" id="livePill"><div class="lp-dot"></div><span>IDLE</span></div>
+            </div>
+            <div class="cam-body">
+
+              <!-- CAMERA VIEWPORT (fixed layout) -->
+              <div class="cam-viewport" id="camViewport">
+                <video id="camVideo" autoplay muted playsinline></video>
+                <canvas id="simCanvas"></canvas>
+                <div id="faceBox"></div>
+                <div id="faceStateBadge">INACTIVE</div>
+                <div id="scanLine"></div>
+                <div class="cam-idle-overlay" id="camIdleOverlay">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 10l4.553-2.069A1 1 0 0121 8.876V15.124a1 1 0 01-1.447.895L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+                  <p>Camera not active.<br>Click below to enable.</p>
+                </div>
+                <div class="cam-bar" id="camBar">
+                  <div class="cbdot" id="cbDot"></div>
+                  <span id="cbTxt">Initialising</span>
+                </div>
+              </div>
+
+              <div class="timer-box" id="timerBox">
+                <div class="timer-val" id="timerVal">10:00</div>
+                <div class="timer-lbl">Session Time Remaining</div>
+              </div>
+
+              <div class="score-sec" id="scoreSec">
+                <div class="ring-area">
+                  <div class="ring-wrap">
+                    <svg viewBox="0 0 100 100">
+                      <circle fill="none" stroke="var(--bg3)" stroke-width="8" cx="50" cy="50" r="40"/>
+                      <circle id="ringFg" fill="none" stroke-width="8" stroke-linecap="round" cx="50" cy="50" r="40" stroke-dasharray="0 251" stroke="var(--teal)"/>
+                    </svg>
+                    <div class="ring-inner">
+                      <span class="ring-num" id="ringNum">0%</span>
+                      <span class="ring-lbl">Attention</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="chart-wrap"><svg id="liveChart" viewBox="0 0 400 78" preserveAspectRatio="none"><text x="200" y="44" text-anchor="middle" fill="#3d5a7a" font-size="12" font-family="Space Grotesk,sans-serif">Monitoring will chart here</text></svg></div>
+                <div class="mini-grid">
+                  <div class="mm"><div class="mv" id="mFocused" style="color:var(--teal)">0%</div><div class="ml">Focused</div></div>
+                  <div class="mm"><div class="mv" id="mDistract" style="color:var(--rose)">0%</div><div class="ml">Distracted</div></div>
+                  <div class="mm"><div class="mv" id="mPeak" style="color:var(--sky)">0%</div><div class="ml">Peak</div></div>
+                  <div class="mm"><div class="mv" id="mEvents" style="color:var(--amber)">0</div><div class="ml">Events</div></div>
+                </div>
+                <div class="dlog" id="dlog"><div class="dlog-hdr">Distraction Events</div></div>
+              </div>
+
+              <button class="abtn" id="camBtn" onclick="openCamModal()"> Enable Camera &amp; Start 10-min Session</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div class="dv" id="dv-quiz">
+        <h2 style="font-size:21px;font-weight:700;margin-bottom:18px">Quiz</h2>
+        <div class="quiz-layout">
+          <div id="quizMainArea"><div class="quiz-card"><div class="empty-h"><div class="ei"></div><p>Select a course from the right panel and a quiz will load.</p></div></div></div>
+          <div class="quiz-side">
+            <div class="fg2">
+              <label class="fl2">Select Course</label>
+              <select class="fsel2" id="quizCourseSel" onchange="loadQuiz(this.value)">
+                <option value="">Choose course</option>
+                <option value="C001">Python for Beginners</option>
+                <option value="C003">Machine Learning Fundamentals</option>
+                <option value="C005">Data Analysis with Pandas</option>
+                <option value="C008">Web Dev: HTML & CSS</option>
+                <option value="C004">Deep Learning with TensorFlow</option>
+                <option value="C026">Algorithms & Data Structures</option>
+              </select>
+            </div>
+            <div id="qdotsArea" style="display:none">
+              <label class="fl2">Navigator</label>
+              <div class="qdots" id="qdotsGrid"></div>
+            </div>
+            <div style="margin-top:12px">
+              <button class="abtn" id="submitBtn" onclick="submitQuiz()" style="display:none"> Submit Quiz</button>
+            </div>
+            <div id="quizInfo" style="margin-top:10px;font-size:11px;color:var(--t3);line-height:1.8"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADAPTIVE -->
+      <div class="dv" id="dv-adaptive">
+        <h2 style="font-size:21px;font-weight:700;margin-bottom:18px">Adaptive Learning</h2>
+        <div id="adaptContent">
+          <div style="background:var(--card);border:1px solid var(--b1);border-radius:14px;padding:26px;max-width:510px">
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:6px"> Adaptive Recommendation Engine</h3>
+            <p style="font-size:12px;color:var(--t2);margin-bottom:18px;line-height:1.65">Complete the Attention Monitor and Quiz first to use real scores, or simulate below.</p>
+            <div class="fg2"><label class="fl2">Simulate Attention Level</label>
+              <select class="fsel2" id="simAttn"><option value="85">High  ~85%</option><option value="68" selected>Average  ~68%</option><option value="50">Low  ~50%</option><option value="32">Distracted  ~32%</option></select>
+            </div>
+            <div class="fg2"><label class="fl2">Simulate Quiz Score</label>
+              <select class="fsel2" id="simQuiz"><option value="90">Excellent  90%+</option><option value="75">Good  75%</option><option value="60" selected>Satisfactory  60%</option><option value="45">Needs Work  45%</option><option value="28">Poor  28%</option></select>
+            </div>
+            <button class="abtn" onclick="runAdaptive()"> Generate Adaptive Recommendations</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="dv" id="dv-profile">
+        <h2 style="font-size:21px;font-weight:700;margin-bottom:18px">My Profile</h2>
+        <div style="display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start">
+          <div style="background:var(--card);border:1px solid var(--b1);border-radius:14px;padding:20px;text-align:center">
+            <div id="profAv" style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--violet));margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff"></div>
+            <div id="profName" style="font-size:17px;font-weight:700;margin-bottom:3px"></div>
+            <div id="profEmail" style="font-size:12px;color:var(--t2);margin-bottom:9px"></div>
+            <div id="profBadge"></div>
+          </div>
+          <div>
+            <div style="background:var(--card);border:1px solid var(--b1);border-radius:14px;padding:18px;margin-bottom:13px">
+              <h3 style="font-size:14px;font-weight:700;margin-bottom:13px">Learning Summary</h3>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div style="background:var(--bg3);border-radius:9px;padding:12px;border:1px solid var(--b1)"><div style="font-family:Outfit,sans-serif;font-size:20px;font-weight:700;color:var(--teal)" id="pEnrolled">0</div><div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;margin-top:2px">Enrolled</div></div>
+                <div style="background:var(--bg3);border-radius:9px;padding:12px;border:1px solid var(--b1)"><div style="font-family:Outfit,sans-serif;font-size:20px;font-weight:700;color:var(--sky)" id="pAttn">--</div><div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;margin-top:2px">Attention</div></div>
+                <div style="background:var(--bg3);border-radius:9px;padding:12px;border:1px solid var(--b1)"><div style="font-family:Outfit,sans-serif;font-size:20px;font-weight:700;color:var(--violet)" id="pQuiz">--</div><div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;margin-top:2px">Quiz Score</div></div>
+                <div style="background:var(--bg3);border-radius:9px;padding:12px;border:1px solid var(--b1)"><div style="font-family:Outfit,sans-serif;font-size:20px;font-weight:700;color:var(--amber)" id="pGaps">--</div><div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;margin-top:2px">Gaps Found</div></div>
+              </div>
+            </div>
+            <div style="background:var(--card);border:1px solid var(--b1);border-radius:14px;padding:18px">
+              <h3 style="font-size:14px;font-weight:700;margin-bottom:13px">Edit Profile</h3>
+              <div class="fg2"><label class="fl2">Interests</label><input class="fi2" id="editInterests" placeholder="e.g. Machine Learning, Python"></div>
+              <div class="fg2"><label class="fl2">Skill Level</label><select class="fsel2" id="editLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+              <button class="abtn" style="max-width:150px" onclick="saveProfile()">Save Changes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+// 
+//  EDUTECH  COMPLETE APPLICATION
+//  All 15 test cases covered & camera simulation fallback
+// 
+
+//  STATE 
+const S = {
+  user: null,
+  users: {
+    'demo@edutech.com': {name:'Demo User',pass:'demo123',level:'Intermediate',interests:'machine learning python',enrolled:[],attnScore:null,quizScore:null,weakTopics:[]}
+  },
+  enrolled: new Set(),
+  chips: ['machine learning','python','data science'],
+  // Camera
+  camStream:null, camActive:false, simMode:false,
+  timerSecs:600, timerInt:null, monInt:null, simAnimId:null,
+  sessionRunning:false, attnReqInFlight:false,
+  readings:[], focusC:0, distC:0, totalF:0,
+  distractEvents:[], prevFrame:null, lastFaceTs:Date.now(),
+  attnScore:null,
+  // Video
+  vidUrl:'', vidCourse:'',
+  // Quiz
+  quiz:null, qIdx:0, qAnswers:{}, lastCourse:null,
+  quizScore:null, weakTopics:[],
+  // Sim state
+  simFace:{x:0.25,y:0.15,w:0.5,h:0.65,vx:0,vy:0},
+  simDistractAt:[], simFrame:0,
+};
+
+//  COURSES 
+const COURSES=[
+  {id:'C001',title:'Python for Beginners',cat:'Programming',diff:'Beginner',desc:'Learn Python from scratch  variables, loops, functions, and data structures.',tags:'python programming basics loops functions variables',hrs:10,rating:4.8,e:''},
+  {id:'C002',title:'Advanced Python & OOP',cat:'Programming',diff:'Advanced',desc:'Deep dive into OOP, decorators, generators and Python internals.',tags:'python oop advanced decorators generators',hrs:20,rating:4.7,e:''},
+  {id:'C003',title:'Machine Learning Fundamentals',cat:'AI/ML',diff:'Intermediate',desc:'Supervised & unsupervised learning  regression, classification, clustering.',tags:'machine learning regression classification clustering supervised',hrs:25,rating:4.9,e:''},
+  {id:'C004',title:'Deep Learning with TensorFlow',cat:'AI/ML',diff:'Advanced',desc:'Neural networks, CNNs, RNNs, deployment with TensorFlow & Keras.',tags:'deep learning neural networks tensorflow cnn rnn keras',hrs:30,rating:4.8,e:''},
+  {id:'C005',title:'Data Analysis with Pandas',cat:'Data Science',diff:'Beginner',desc:'Data manipulation, cleaning and analysis using Pandas and NumPy.',tags:'data analysis pandas numpy dataframe data science',hrs:12,rating:4.6,e:''},
+  {id:'C006',title:'Data Visualization',cat:'Data Science',diff:'Beginner',desc:'Create stunning charts using Matplotlib and Seaborn.',tags:'data visualization matplotlib seaborn charts graphs plots',hrs:8,rating:4.5,e:''},
+  {id:'C007',title:'SQL for Data Science',cat:'Data Science',diff:'Beginner',desc:'SQL from scratch for querying databases and data analysis.',tags:'sql database queries joins data science',hrs:10,rating:4.7,e:''},
+  {id:'C008',title:'Web Dev: HTML & CSS',cat:'Web Dev',diff:'Beginner',desc:'Build beautiful websites using HTML5 and CSS3 with responsive design.',tags:'html css web development responsive design flexbox',hrs:15,rating:4.6,e:''},
+  {id:'C009',title:'JavaScript Fundamentals',cat:'Web Dev',diff:'Beginner',desc:'JavaScript for interactive web applications.',tags:'javascript web programming dom events async',hrs:12,rating:4.7,e:''},
+  {id:'C010',title:'React.js Complete Course',cat:'Web Dev',diff:'Intermediate',desc:'Modern web apps with React, hooks and state management.',tags:'react javascript frontend components hooks state',hrs:20,rating:4.8,e:''},
+  {id:'C011',title:'Node.js Backend Development',cat:'Web Dev',diff:'Intermediate',desc:'Server-side JavaScript with Node.js, Express and REST APIs.',tags:'nodejs express backend api rest server',hrs:18,rating:4.6,e:''},
+  {id:'C012',title:'Statistics for Data Science',cat:'Mathematics',diff:'Beginner',desc:'Probability, statistics, hypothesis testing and inference.',tags:'statistics probability hypothesis testing inference',hrs:15,rating:4.5,e:''},
+  {id:'C013',title:'Linear Algebra for ML',cat:'Mathematics',diff:'Intermediate',desc:'Vectors, matrices, eigenvalues and their ML applications.',tags:'linear algebra matrices vectors eigenvalues machine learning',hrs:12,rating:4.4,e:''},
+  {id:'C014',title:'Calculus for ML',cat:'Mathematics',diff:'Intermediate',desc:'Derivatives, integrals and optimisation in ML.',tags:'calculus derivatives optimization gradient descent',hrs:10,rating:4.3,e:''},
+  {id:'C015',title:'Natural Language Processing',cat:'AI/ML',diff:'Advanced',desc:'Text processing, sentiment, transformers and language models.',tags:'nlp text processing sentiment transformers bert language',hrs:28,rating:4.9,e:''},
+  {id:'C016',title:'Computer Vision Basics',cat:'AI/ML',diff:'Intermediate',desc:'Image processing, feature extraction and CV algorithms.',tags:'computer vision image processing opencv features detection',hrs:22,rating:4.7,e:''},
+  {id:'C017',title:'Cybersecurity Fundamentals',cat:'Security',diff:'Beginner',desc:'Network security, cryptography and ethical hacking basics.',tags:'cybersecurity network security cryptography hacking',hrs:14,rating:4.5,e:''},
+  {id:'C018',title:'Cloud Computing with AWS',cat:'Cloud',diff:'Intermediate',desc:'Deploy and manage apps on Amazon Web Services.',tags:'aws cloud computing deploy infrastructure devops',hrs:20,rating:4.6,e:''},
+  {id:'C019',title:'Docker and Kubernetes',cat:'DevOps',diff:'Intermediate',desc:'Containerisation with Docker, orchestration with Kubernetes.',tags:'docker kubernetes containers devops microservices',hrs:16,rating:4.7,e:''},
+  {id:'C020',title:'Git & Version Control',cat:'Programming',diff:'Beginner',desc:'Master Git for version control and team collaboration.',tags:'git version control github collaboration branching',hrs:6,rating:4.8,e:''},
+  {id:'C021',title:'Reinforcement Learning',cat:'AI/ML',diff:'Advanced',desc:'Q-learning, policy gradients, actor-critic and OpenAI Gym.',tags:'reinforcement learning qlearning policy gradient agent gym',hrs:32,rating:4.8,e:''},
+  {id:'C022',title:'Big Data with Apache Spark',cat:'Data Science',diff:'Advanced',desc:'Process massive datasets using Apache Spark.',tags:'spark big data distributed hadoop scala streaming',hrs:24,rating:4.6,e:''},
+  {id:'C023',title:'Blockchain Development',cat:'Blockchain',diff:'Intermediate',desc:'Decentralised apps with Ethereum, Solidity and smart contracts.',tags:'blockchain ethereum solidity smart contracts defi',hrs:18,rating:4.4,e:''},
+  {id:'C024',title:'iOS App Development',cat:'Mobile',diff:'Intermediate',desc:'Build native iPhone apps using Swift and SwiftUI.',tags:'ios swift mobile development apple xcode swiftui',hrs:22,rating:4.6,e:''},
+  {id:'C025',title:'Android with Kotlin',cat:'Mobile',diff:'Intermediate',desc:'Create Android apps using Kotlin and Jetpack Compose.',tags:'android kotlin mobile development google jetpack',hrs:20,rating:4.5,e:''},
+  {id:'C026',title:'Algorithms & Data Structures',cat:'Programming',diff:'Intermediate',desc:'Arrays, linked lists, trees, graphs, sorting and searching.',tags:'algorithms data structures sorting searching trees graphs',hrs:20,rating:4.9,e:''},
+  {id:'C027',title:'Operating Systems',cat:'Systems',diff:'Intermediate',desc:'Process management, memory, file systems and concurrency.',tags:'operating systems processes memory concurrency scheduling',hrs:18,rating:4.4,e:''},
+  {id:'C028',title:'Computer Networks',cat:'Systems',diff:'Intermediate',desc:'TCP/IP, HTTP, routing, DNS and network fundamentals.',tags:'networking tcp ip http routing protocols dns',hrs:16,rating:4.5,e:''},
+  {id:'C029',title:'Ethical AI & Responsible ML',cat:'AI/ML',diff:'Beginner',desc:'Bias, fairness, transparency and ethics in AI.',tags:'ethics ai fairness bias responsible machine learning',hrs:8,rating:4.7,e:''},
+  {id:'C030',title:'Time Series Analysis',cat:'Data Science',diff:'Advanced',desc:'Forecasting, ARIMA, LSTM for financial and IoT data.',tags:'time series forecasting arima lstm prediction financial',hrs:20,rating:4.6,e:''},
+];
+
+//  QUIZ BANK 
+const QB={
+  C001:[
+    {id:'Q001',q:'What is the output of print(type(5))?',topic:'Data Types',o:{A:'class str',B:'class int',C:'class float',D:'class num'},a:'B'},
+    {id:'Q002',q:'Which keyword defines a function in Python?',topic:'Functions',o:{A:'def',B:'function',C:'func',D:'define'},a:'A'},
+    {id:'Q003',q:'What does len() return for a 3-element list?',topic:'Lists',o:{A:'2',B:'3',C:'4',D:'1'},a:'B'},
+    {id:'Q004',q:'Which loop is best for a known number of iterations?',topic:'Loops',o:{A:'while',B:'for',C:'do-while',D:'repeat'},a:'B'},
+    {id:'Q005',q:"How are Python dictionaries created?",topic:'Dictionaries',o:{A:'Curly braces { }',B:'Square brackets [ ]',C:'Parentheses ( )',D:'Angle brackets < >'},a:'A'},
+  ],
+  C003:[
+    {id:'Q006',q:'Which algorithm is primarily used for classification?',topic:'Classification',o:{A:'K-Means',B:'Linear Regression',C:'Decision Tree',D:'PCA'},a:'C'},
+    {id:'Q007',q:'What does overfitting mean?',topic:'Model Evaluation',o:{A:'Performs well on test data',B:'Model is too simple',C:'Fits training, fails on test data',D:'Has no parameters'},a:'C'},
+    {id:'Q008',q:'Which metric evaluates regression models?',topic:'Regression',o:{A:'Accuracy',B:'F1-Score',C:'RMSE',D:'Precision'},a:'C'},
+    {id:'Q009',q:'What is the purpose of cross-validation?',topic:'Validation',o:{A:'Increase complexity',B:'Evaluate generalisation',C:'Preprocess data',D:'Select features'},a:'B'},
+    {id:'Q010',q:'K-Means is an example of which learning type?',topic:'Clustering',o:{A:'Supervised',B:'Reinforcement',C:'Unsupervised',D:'Semi-supervised'},a:'C'},
+  ],
+  C005:[
+    {id:'Q011',q:'Which pandas method removes duplicate rows?',topic:'Data Cleaning',o:{A:'drop_duplicates()',B:'remove_dup()',C:'clean()',D:'unique_rows()'},a:'A'},
+    {id:'Q012',q:'What does df.head() return by default?',topic:'DataFrames',o:{A:'Last 5 rows',B:'First 5 rows',C:'All rows',D:'Column names'},a:'B'},
+    {id:'Q013',q:"How to select column 'age' from df?",topic:'Indexing',o:{A:"df{age}",B:"df.getAge()",C:"df['age']",D:"df->age"},a:'C'},
+    {id:'Q014',q:'What does df.isnull().sum() compute?',topic:'Missing Data',o:{A:'Non-null count',B:'Drop nulls',C:'Null values per column',D:'Fill nulls'},a:'C'},
+    {id:'Q015',q:'Which function joins two DataFrames on a key?',topic:'Merging',o:{A:'concat()',B:'merge()',C:'join()',D:'combine()'},a:'B'},
+  ],
+  C008:[
+    {id:'Q016',q:'Which HTML tag creates a hyperlink?',topic:'HTML Tags',o:{A:'<link>',B:'<a>',C:'<href>',D:'<url>'},a:'B'},
+    {id:'Q017',q:'What does CSS stand for?',topic:'CSS Basics',o:{A:'Computer Style Sheets',B:'Creative Style Sheets',C:'Cascading Style Sheets',D:'Colorful Style Sheets'},a:'C'},
+    {id:'Q018',q:'Which CSS property sets text colour?',topic:'Styling',o:{A:'font-color',B:'color',C:'text-color',D:'foreground'},a:'B'},
+    {id:'Q019',q:'Correct HTML document structure order?',topic:'Structure',o:{A:'htmlbodyhead',B:'headhtmlbody',C:'htmlheadbody',D:'bodyheadhtml'},a:'C'},
+    {id:'Q020',q:'Which CSS property controls box display type?',topic:'Layout',o:{A:'position',B:'display',C:'layout',D:'flex'},a:'B'},
+  ],
+  C004:[
+    {id:'Q021',q:'A filter-applying neural network layer is called?',topic:'CNN Architecture',o:{A:'Dense Layer',B:'Dropout Layer',C:'Convolutional Layer',D:'Embedding Layer'},a:'C'},
+    {id:'Q022',q:'What does ReLU stand for?',topic:'Activation Functions',o:{A:'Rectified Linear Unit',B:'Regular Learning Unit',C:'Reduced Linear Update',D:'Recursive Linear Unit'},a:'A'},
+    {id:'Q023',q:'Most popular deep learning optimizer?',topic:'Optimization',o:{A:'Gradient Descent',B:'Adam',C:'SGD',D:'RMSProp'},a:'B'},
+    {id:'Q024',q:'What is backpropagation used for?',topic:'Training',o:{A:'Forward pass',B:'Computing loss',C:'Updating weights via gradients',D:'Initialising parameters'},a:'C'},
+    {id:'Q025',q:'Best technique to prevent overfitting in neural nets?',topic:'Regularization',o:{A:'More layers',B:'Dropout',C:'Higher learning rate',D:'Smaller dataset'},a:'B'},
+  ],
+  C026:[
+    {id:'Q026',q:'Time complexity of binary search?',topic:'Search Algorithms',o:{A:'O(n)',B:'O(log n)',C:'O(n)',D:'O(1)'},a:'B'},
+    {id:'Q027',q:'Which data structure follows LIFO?',topic:'Data Structures',o:{A:'Queue',B:'Stack',C:'Linked List',D:'Tree'},a:'B'},
+    {id:'Q028',q:'Worst-case complexity of Quicksort?',topic:'Sorting',o:{A:'O(n log n)',B:'O(n)',C:'O(n)',D:'O(log n)'},a:'C'},
+    {id:'Q029',q:'Which traversal visits the root node first?',topic:'Tree Traversal',o:{A:'Inorder',B:'Postorder',C:'Preorder',D:'Level-order'},a:'C'},
+    {id:'Q030',q:'A graph with no cycles is called?',topic:'Graph Theory',o:{A:'Connected Graph',B:'Directed Graph',C:'Acyclic Graph / Tree',D:'Dense Graph'},a:'C'},
+  ],
+};
+
+// 
+//  UTILS
+// 
+function gotoPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const pg=document.getElementById('page-'+p);
+  if(pg)pg.classList.add('active');
+  window.scrollTo(0,0);
+  if(p==='dashboard'){refreshDash();setNav(true);}
+  else setNav(false);
+}
+function setNav(in_){
+  document.getElementById('navGuest').style.display=in_?'none':'flex';
+  document.getElementById('navAuth').style.display=in_?'flex':'none';
+  if(in_&&S.user){
+    const ini=S.user.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    document.getElementById('navAv').textContent=ini;
+    document.getElementById('navName').textContent=S.user.name.split(' ')[0];
+  }
+}
+function showView(v){
+  document.querySelectorAll('.dv').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.si').forEach(x=>x.classList.remove('on'));
+  const dv=document.getElementById('dv-'+v);
+  if(dv)dv.classList.add('on');
+  const si=document.getElementById('si-'+v);
+  if(si)si.classList.add('on');
+  if(v==='dashboard')refreshDash();
+  if(v==='profile')refreshProfile();
+  if(v==='enrolled')renderEnrolled();
+  if(v==='courses')setTimeout(runSearch,80);
+}
+function scrollHow(){
+  if(document.getElementById('page-home').classList.contains('active')){
+    document.getElementById('howSec').scrollIntoView({behavior:'smooth'});
+  }else{gotoPage('home');setTimeout(()=>document.getElementById('howSec').scrollIntoView({behavior:'smooth'}),200);}
+}
+function toast(msg,d=3200){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),d);}
+function catCls(c){return{Programming:'cat-prog','AI/ML':'cat-ai','Data Science':'cat-data','Web Dev':'cat-web',Mathematics:'cat-math'}[c]||'cat-other';}
+function diffCls(d){return{Beginner:'diff-b',Intermediate:'diff-i',Advanced:'diff-a'}[d]||'';}
+
+async function apiPost(url, payload){
+  const res = await fetch(url, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload||{})
+  });
+  const data = await res.json().catch(()=>({success:false,error:'Invalid JSON response'}));
+  if(!res.ok || data.success===false){
+    throw new Error(data.error || ('Request failed: '+res.status));
+  }
+  return data;
+}
+
+function mapApiCourseToUi(rc){
+  const t=(rc.title||'').toLowerCase();
+  const local=COURSES.find(c=>c.title.toLowerCase()===t)
+    || COURSES.find(c=>c.title.toLowerCase().includes(t) || t.includes(c.title.toLowerCase()));
+  if(local){
+    return {...local, sim:((rc.match_score||0)/100)};
+  }
+  return {
+    id:rc.course_id||('API-'+Math.random().toString(36).slice(2,8)),
+    title:rc.title||'Recommended Course',
+    cat:rc.topic||'Recommended',
+    diff:rc.difficulty||'Intermediate',
+    desc:rc.description||'AI recommended course based on your profile.',
+    tags:'',
+    hrs:10,
+    rating:4.7,
+    e:'',
+    sim:((rc.match_score||0)/100)
+  };
+}
+function mapTopicToCategory(topic){
+  const t=(topic||'').toLowerCase();
+  if(t.includes('machine')||t.includes('artificial')||t.includes('nlp')||t.includes('vision')) return 'AI/ML';
+  if(t.includes('data')) return 'Data Science';
+  if(t.includes('math')) return 'Mathematics';
+  if(t.includes('database')) return 'Data Science';
+  if(t.includes('program')) return 'Programming';
+  return 'Programming';
+}
+
+function inferCourseEmoji(cat){
+  const c=(cat||'').toLowerCase();
+  if(c.includes('ai')) return 'AI';
+  if(c.includes('data')) return 'DS';
+  if(c.includes('math')) return 'M';
+  if(c.includes('web')) return 'WEB';
+  return 'C';
+}
+
+const COURSE_VIDEO_MAP={
+  C001:'https://www.youtube.com/embed/rfscVS0vtbw?autoplay=1',
+  C002:'https://www.youtube.com/embed/HGOBQPFzWKo?autoplay=1',
+  C003:'https://www.youtube.com/embed/GwIo3gDZCVQ?autoplay=1',
+  C004:'https://www.youtube.com/embed/aircAruvnKk?autoplay=1',
+  C005:'https://www.youtube.com/embed/vmEHCJofslg?autoplay=1',
+  C006:'https://www.youtube.com/embed/6GUZXDef2U0?autoplay=1',
+  C007:'https://www.youtube.com/embed/HXV3zeQKqGY?autoplay=1',
+  C008:'https://www.youtube.com/embed/mU6anWqZJcc?autoplay=1',
+  C009:'https://www.youtube.com/embed/jS4aFq5-91M?autoplay=1',
+  C010:'https://www.youtube.com/embed/bMknfKXIFA8?autoplay=1',
+  C011:'https://www.youtube.com/embed/Oe421EPjeBE?autoplay=1',
+  C012:'https://www.youtube.com/embed/xxpc-HPKN28?autoplay=1',
+  C013:'https://www.youtube.com/embed/fNk_zzaMoSs?autoplay=1',
+  C014:'https://www.youtube.com/embed/WUvTyaaNkzM?autoplay=1',
+  C015:'https://www.youtube.com/embed/CMrHM8a3hqw?autoplay=1',
+  C016:'https://www.youtube.com/embed/oXlwWbU8l2o?autoplay=1',
+  C017:'https://www.youtube.com/embed/U_P23SqJaDc?autoplay=1',
+  C018:'https://www.youtube.com/embed/3hLmDS179YE?autoplay=1',
+  C019:'https://www.youtube.com/embed/kTp5xUtcalw?autoplay=1',
+  C020:'https://www.youtube.com/embed/RGOj5yH7evk?autoplay=1',
+  C021:'https://www.youtube.com/embed/2pWv7GOvuf0?autoplay=1',
+  C022:'https://www.youtube.com/embed/_C8kWso4ne4?autoplay=1',
+  C023:'https://www.youtube.com/embed/gyMwXuJrbJQ?autoplay=1',
+  C024:'https://www.youtube.com/embed/comQ1-x2a1Q?autoplay=1',
+  C025:'https://www.youtube.com/embed/F9UC9DY-vIU?autoplay=1',
+  C026:'https://www.youtube.com/embed/8hly31xKli0?autoplay=1',
+  C027:'https://www.youtube.com/embed/vBURTt97EkA?autoplay=1',
+  C028:'https://www.youtube.com/embed/qiQR5rTSshw?autoplay=1',
+  C029:'https://www.youtube.com/embed/AD4xDq4Q8b8?autoplay=1',
+  C030:'https://www.youtube.com/embed/vV12dGe_Fho?autoplay=1',
+  C101:'https://www.youtube.com/embed/rfscVS0vtbw?autoplay=1',
+  C102:'https://www.youtube.com/embed/pkYVOmU3MgA?autoplay=1',
+  C103:'https://www.youtube.com/embed/GwIo3gDZCVQ?autoplay=1',
+  C104:'https://www.youtube.com/embed/xxpc-HPKN28?autoplay=1',
+  C105:'https://www.youtube.com/embed/fNk_zzaMoSs?autoplay=1',
+  C106:'https://www.youtube.com/embed/aircAruvnKk?autoplay=1',
+  C107:'https://www.youtube.com/embed/HXV3zeQKqGY?autoplay=1',
+  C108:'https://www.youtube.com/embed/6GUZXDef2U0?autoplay=1',
+  C109:'https://www.youtube.com/embed/oXlwWbU8l2o?autoplay=1',
+  C110:'https://www.youtube.com/embed/CMrHM8a3hqw?autoplay=1'
+};
+
+function videoUrlForCourse(c){
+  const id=String((c&&c.id)||'').trim();
+  if(id&&COURSE_VIDEO_MAP[id]) return COURSE_VIDEO_MAP[id];
+
+  const cat=(c.cat||'').toLowerCase();
+  const topic=(c.topic||'').toLowerCase();
+  const t=(c.title||'').toLowerCase();
+
+  if(t.includes('python')) return 'https://www.youtube.com/embed/rfscVS0vtbw?autoplay=1';
+  if(t.includes('javascript')) return 'https://www.youtube.com/embed/jS4aFq5-91M?autoplay=1';
+  if(t.includes('machine learning')||t.includes('neural')||t.includes('deep learning')) return 'https://www.youtube.com/embed/GwIo3gDZCVQ?autoplay=1';
+  if(t.includes('nlp')) return 'https://www.youtube.com/embed/CMrHM8a3hqw?autoplay=1';
+  if(t.includes('html')||t.includes('css')||t.includes('web')) return 'https://www.youtube.com/embed/mU6anWqZJcc?autoplay=1';
+  if(t.includes('algorithm')||t.includes('data structure')) return 'https://www.youtube.com/embed/8hly31xKli0?autoplay=1';
+  if(t.includes('sql')) return 'https://www.youtube.com/embed/HXV3zeQKqGY?autoplay=1';
+  if(t.includes('pandas')||cat.includes('data')||topic.includes('data')) return 'https://www.youtube.com/embed/vmEHCJofslg?autoplay=1';
+  if(topic.includes('mathematics')||cat.includes('math')) return 'https://www.youtube.com/embed/fNk_zzaMoSs?autoplay=1';
+
+  return 'https://www.youtube.com/embed/rfscVS0vtbw?autoplay=1';
+}
+
+function refreshVideoCatalog(){
+  const sel=document.getElementById('vidSel');
+  if(!sel) return;
+
+  const enrolledFirst=[...COURSES].sort((a,b)=>{
+    const ae=S.enrolled.has(a.id)?1:0;
+    const be=S.enrolled.has(b.id)?1:0;
+    if(ae!==be) return be-ae;
+    return (a.title||'').localeCompare(b.title||'');
+  });
+
+  const opts=['<option value="">Select course to watch</option>'];
+  enrolledFirst.forEach(c=>{
+    const label=(S.enrolled.has(c.id)?'[Enrolled] ':'')+c.title;
+    const url=videoUrlForCourse(c);
+    opts.push(`<option value="${c.id}|${url}">${label}</option>`);
+  });
+  sel.innerHTML=opts.join('');
+
+  if(S.vidCourse){
+    const cur=COURSES.find(x=>x.id===S.vidCourse);
+    if(cur){
+      sel.value=`${cur.id}|${videoUrlForCourse(cur)}`;
+    }
+  }
+}
+
+async function syncCoursesFromBackend(){
+  try{
+    const res=await fetch('/courses');
+    const data=await res.json();
+    if(!res.ok||!data.success||!Array.isArray(data.courses)) return;
+
+    data.courses.forEach(r=>{
+      const title=(r.title||'').trim();
+      if(!title) return;
+      const exists=COURSES.some(c=>c.title.toLowerCase()===title.toLowerCase());
+      if(exists) return;
+
+      const cat=mapTopicToCategory(r.topic||'');
+      COURSES.push({
+        id:String(r.course_id||('C'+Math.random().toString(36).slice(2,8).toUpperCase())),
+        title:title,
+        cat:cat,
+        diff:r.difficulty||'Intermediate',
+        desc:r.description||'AI recommended course',
+        tags:r.tags||'',
+        hrs:12,
+        rating:4.6,
+        e:inferCourseEmoji(cat)
+      });
+    });
+
+    refreshVideoCatalog();
+    refreshQuizCatalog();
+  }catch(_err){
+  }
+}
+
+// 
+//  TF-IDF (TC6, TC7)
+// 
+function tok(t){
+  const sw=new Set(['a','an','the','and','or','in','on','for','to','with','of','is','are','by','using','from','it','be']);
+  return t.toLowerCase().replace(/[^\w\s]/g,' ').split(/\s+/).filter(w=>w.length>2&&!sw.has(w));
+}
+function tfidf(courses,query){
+  const docs=courses.map(c=>(c.tags+' '+c.desc+' '+c.cat+' '+c.diff).toLowerCase());
+  docs.push(query.toLowerCase());
+  const t=docs.map(tok);
+  const df={};t.forEach(tk=>new Set(tk).forEach(w=>df[w]=(df[w]||0)+1));
+  const N=docs.length;
+  const vec=tk=>{const tf={};tk.forEach(w=>tf[w]=(tf[w]||0)+1);const n=tk.length||1;const v={};Object.keys(tf).forEach(w=>{v[w]=(tf[w]/n)*Math.log((N+1)/((df[w]||1)+1))});return v;};
+  const cos=(a,b)=>{const k=Object.keys(a).filter(x=>b[x]);if(!k.length)return 0;const d=k.reduce((s,x)=>s+a[x]*b[x],0);const ma=Math.sqrt(Object.values(a).reduce((s,v)=>s+v*v,0));const mb=Math.sqrt(Object.values(b).reduce((s,v)=>s+v*v,0));return(ma&&mb)?d/(ma*mb):0;};
+  const uv=vec(t[t.length-1]);
+  return courses.map((c,i)=>({...c,sim:cos(vec(t[i]),uv)}));
+}
+
+// 
+//  AUTH (TC2, TC3, TC4)
+// 
+function doRegister(){
+  let ok=true;
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const pass=document.getElementById('regPass').value;
+  const interests=document.getElementById('regInterests').value.trim();
+  const level=document.getElementById('regLevel').value;
+  const clr=()=>{document.querySelectorAll('#page-register .ferr').forEach(e=>e.classList.remove('on'));document.querySelectorAll('#page-register .fi').forEach(e=>e.classList.remove('err'));};
+  clr();
+  const err=(id,eid)=>{document.getElementById(eid).classList.add('on');document.getElementById(id).classList.add('err');ok=false;};
+  if(!name)err('regName','regNameErr');
+  if(!email||!/^[^@]+@[^@]+\.[^@]+$/.test(email))err('regEmail','regEmailErr');
+  if(pass.length<6)err('regPass','regPassErr');
+  if(!ok)return;
+  if(S.users[email]){setMsg('regMsg','bad','An account with this email already exists.');return;}
+  S.users[email]={name,pass,level,interests:interests||'programming',enrolled:[],attnScore:null,quizScore:null,weakTopics:[]};
+  setMsg('regMsg','ok',' Account created! Redirecting to your dashboard');
+  setTimeout(()=>loginUser(email),1000);
+}
+function doLogin(){
+  let ok=true;
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  document.querySelectorAll('#page-login .ferr').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('#page-login .fi').forEach(e=>e.classList.remove('err'));
+  if(!email){document.getElementById('loginEmailErr').classList.add('on');document.getElementById('loginEmail').classList.add('err');ok=false;}
+  if(!pass){document.getElementById('loginPassErr').classList.add('on');document.getElementById('loginPass').classList.add('err');ok=false;}
+  if(!ok)return;
+  const ud=S.users[email];
+  if(!ud||ud.pass!==pass){
+    setMsg('loginMsg','bad',' Invalid email or password. Please try again.');
+    document.getElementById('loginEmail').classList.add('err');
+    document.getElementById('loginPass').classList.add('err');
+    return;
+  }
+  loginUser(email);
+}
+function loginUser(e){
+  S.user={email:e,...S.users[e]};
+  S.enrolled=new Set(S.user.enrolled||[]);
+  if(S.user.attnScore!=null)S.attnScore=S.user.attnScore;
+  if(S.user.quizScore!=null)S.quizScore=S.user.quizScore;
+  if(S.user.weakTopics)S.weakTopics=S.user.weakTopics;
+  gotoPage('dashboard');
+  refreshVideoCatalog();
+  refreshQuizCatalog();
+  toast('Welcome back, '+S.user.name.split(' ')[0]+'! ');
+}
+function doLogout(){S.user=null;S.enrolled=new Set();stopCamera();gotoPage('home');toast('Logged out successfully.');}
+function setMsg(id,type,txt){const el=document.getElementById(id);el.textContent=txt;el.className='amsg on '+(type==='ok'?'ok':'bad');}
+
+// 
+//  DASHBOARD (TC15)
+// 
+function refreshDash(){
+  if(!S.user)return;
+  document.getElementById('dashName').textContent=S.user.name.split(' ')[0];
+  document.getElementById('stEnrolled').textContent=S.enrolled.size;
+  refreshVideoCatalog();
+  document.getElementById('stAttn').textContent=S.attnScore!=null?S.attnScore+'%':'--';
+  document.getElementById('stQuiz').textContent=S.quizScore!=null?S.quizScore+'%':'--';
+  document.getElementById('stRecs').textContent=S.enrolled.size>0?Math.min(4,S.enrolled.size+2):0;
+  const q=(S.user.interests||'programming')+' '+(S.weakTopics||[]).join(' ');
+  const recs=tfidf(COURSES,q).sort((a,b)=>b.sim-a.sim).slice(0,3);
+  document.getElementById('dashRecs').innerHTML='<div class="courses-grid">'+recs.map(c=>ccHTML(c,true)).join('')+'</div>';
+  const pr=document.getElementById('dashProgress');
+  if(!S.enrolled.size){pr.innerHTML='<div class="empty-h" style="padding:18px"><div class="ei"></div><p>Enroll in courses to track progress.</p></div>';return;}
+  pr.innerHTML=`<div style="background:var(--card);border:1px solid var(--b1);border-radius:12px;padding:16px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">${[...S.enrolled].slice(0,4).map(id=>{const c=COURSES.find(x=>x.id===id);if(!c)return'';const p=Math.floor(Math.random()*55+25);return`<div style="background:var(--bg3);border-radius:8px;padding:11px;border:1px solid var(--b1)"><div style="font-size:12px;font-weight:600;margin-bottom:5px">${c.e} ${c.title}</div><div class="pb"><div class="pbf" style="width:${p}%"></div></div><div style="font-size:10px;color:var(--t3);margin-top:3px">${p}% complete</div></div>`;}).join('')}</div></div>`;
+}
+
+// 
+//  PROFILE (TC5)
+// 
+function refreshProfile(){
+  if(!S.user)return;
+  const ini=S.user.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('profAv').textContent=ini;
+  document.getElementById('profName').textContent=S.user.name;
+  document.getElementById('profEmail').textContent=S.user.email;
+  document.getElementById('profBadge').innerHTML=`<span style="padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;background:rgba(0,196,160,.1);color:var(--teal);border:1px solid rgba(0,196,160,.2)">${S.user.level||'Beginner'}</span>`;
+  document.getElementById('pEnrolled').textContent=S.enrolled.size;
+  document.getElementById('pAttn').textContent=S.attnScore!=null?S.attnScore+'%':'--';
+  document.getElementById('pQuiz').textContent=S.quizScore!=null?S.quizScore+'%':'--';
+  document.getElementById('pGaps').textContent=S.weakTopics.length||'--';
+  document.getElementById('editInterests').value=S.user.interests||'';
+  document.getElementById('editLevel').value=S.user.level||'Beginner';
+  document.getElementById('sbAv').textContent=ini;
+  document.getElementById('sbName').textContent=S.user.name;
+  document.getElementById('sbLevel').textContent=S.user.level||'Beginner';
+}
+function saveProfile(){
+  if(!S.user)return;
+  S.user.interests=document.getElementById('editInterests').value;
+  S.user.level=document.getElementById('editLevel').value;
+  S.users[S.user.email].interests=S.user.interests;
+  S.users[S.user.email].level=S.user.level;
+  toast(' Profile saved successfully!');
+  refreshProfile();
+}
+
+// 
+//  COURSE CARDS + SEARCH (TC6,TC7)
+// 
+function ccHTML(c,showMatch=false){
+  const enrolled=S.enrolled.has(c.id);
+  const sc=Math.round((c.sim||0)*100);
+  const openAttr=enrolled?` onclick="openCourse('${c.id}',false)"`:'';
+  const actions=enrolled
+    ? `<button class="enroll-btn done" onclick="event.stopPropagation();">Enrolled</button>
+       <button class="enroll-btn" style="margin-top:7px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.28);color:var(--sky)" onclick="event.stopPropagation();openCourse('${c.id}',true)">Open Course</button>`
+    : `<button class="enroll-btn" onclick="event.stopPropagation();enrollCourse('${c.id}')">+ Enroll</button>`;
+
+  return`<div class="cc"${openAttr}>
+    ${showMatch&&sc>0?`<div class="cc-match">${sc}%</div>`:''}
+    <div class="cc-cat ${catCls(c.cat)}">${c.e} ${c.cat}</div>
+    <div class="cc-title">${c.title}</div>
+    <div class="cc-desc">${c.desc}</div>
+    <div class="cc-foot"><span class="cc-diff ${diffCls(c.diff)}">${c.diff}</span><span> ${c.rating}  ${c.hrs}h</span></div>
+    ${actions}
+  </div>`;
+}
+function toggleChip(el,t){
+  const inp=document.getElementById('interestsTxt');
+  const i=S.chips.indexOf(t);
+  if(i>=0){S.chips.splice(i,1);el.classList.remove('on');}
+  else{S.chips.push(t);el.classList.add('on');if(inp)inp.value=(inp.value.trim()+' '+t).trim();}
+}
+$add
+
+function generateQuizForCourse(course){
+  if(!course) return [];
+  const topic=course.cat||course.topic||'General';
+  const level=course.diff||'Intermediate';
+  const tag=(course.tags||'').split(/\s+/).filter(Boolean)[0]||'concepts';
+  const title=course.title||'this course';
+  const base=(course.id||'Q').replace(/[^A-Za-z0-9]/g,'');
+
+  return [
+    {id:`${base}_Q1`,q:`What is the main focus of ${title}?`,topic:topic,o:{A:course.desc||'Core concepts and applications',B:'Unrelated history',C:'Only UI design',D:'Only hardware setup'},a:'A'},
+    {id:`${base}_Q2`,q:`Which skill is most relevant for ${title}?`,topic:topic,o:{A:tag,B:'Cooking',C:'Music composition',D:'Sports analytics'},a:'A'},
+    {id:`${base}_Q3`,q:`What difficulty level best matches ${title}?`,topic:topic,o:{A:'Beginner',B:'Intermediate',C:'Advanced',D:'Not defined'},a:level==='Beginner'?'A':(level==='Intermediate'?'B':'C')},
+    {id:`${base}_Q4`,q:`What is a good study approach for ${title}?`,topic:topic,o:{A:'Passive reading only',B:'Practice + quizzes + revision',C:'Skip fundamentals',D:'No notes or projects'},a:'B'},
+    {id:`${base}_Q5`,q:`Why should you learn ${title}?`,topic:topic,o:{A:'To build practical skills in the topic',B:'Only for random trivia',C:'It has no real use',D:'To avoid projects'},a:'A'}
+  ];
+}
+
+function refreshQuizCatalog(){
+  const sel=document.getElementById('quizCourseSel');
+  if(!sel) return;
+
+  const list=[...COURSES].sort((a,b)=>{
+    const ae=S.enrolled.has(a.id)?1:0;
+    const be=S.enrolled.has(b.id)?1:0;
+    if(ae!==be) return be-ae;
+    return (a.title||'').localeCompare(b.title||'');
+  });
+
+  const options=['<option value="">Choose course</option>'];
+  list.forEach(c=>{
+    const prefix=S.enrolled.has(c.id)?'[Enrolled] ':'';
+    options.push(`<option value="${c.id}">${prefix}${c.title}</option>`);
+  });
+  sel.innerHTML=options.join('');
+
+  if(S.lastCourse){
+    sel.value=S.lastCourse;
+  }
+}
+function runSearch(){
+  const q=(document.getElementById('interestsTxt')||{}).value||S.chips.join(' ')||'programming';
+  const df=(document.getElementById('diffFilter')||{}).value||'';
+  const c=document.getElementById('searchResults');
+  if(!c)return;
+  c.innerHTML='<div class="ldots"><span></span><span></span><span></span></div>';
+  setTimeout(()=>{
+    let res=tfidf(COURSES,q).sort((a,b)=>b.sim-a.sim);
+    if(df)res=res.filter(x=>x.diff===df);
+    res=res.slice(0,6);
+    if(!res.length){c.innerHTML='<div class="empty-h"><div class="ei"></div><p>No courses found. Try different interests.</p></div>';return;}
+    c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;font-size:12px;color:var(--t2)"><span><strong style="color:var(--t1)">${res.length}</strong> courses matched</span><span style="font-family:JetBrains Mono,monospace;font-size:10px;color:var(--t3)">TF-IDF + Cosine Similarity</span></div><div class="courses-grid">${res.map(x=>ccHTML(x,true)).join('')}</div>`;
+    toast(' '+res.length+' courses matched!');
+  },550);
+}
+
+// 
+//  ENROLLMENT (TC8)
+// 
+function enrollCourse(id){
+  if(!S.user){toast('Please log in first.');gotoPage('login');return;}
+  if(S.enrolled.has(id)){toast('Already enrolled in this course.');return;}
+  S.enrolled.add(id);
+  if(S.users[S.user.email])S.users[S.user.email].enrolled=[...S.enrolled];
+  const c=COURSES.find(x=>x.id===id);
+  toast(' Enrolled in '+c.title+'! Use Open Course to start learning.');
+  // refresh any visible enroll buttons
+  document.querySelectorAll('.enroll-btn').forEach(btn=>{
+    if(btn.getAttribute('onclick')&&btn.getAttribute('onclick').includes("'"+id+"'")){
+      btn.textContent=' Enrolled';btn.classList.add('done');
+    }
+  });
+  document.getElementById('stEnrolled').textContent=S.enrolled.size;
+  refreshVideoCatalog();
+  refreshQuizCatalog();
+}
+function renderEnrolled(){
+  const g=document.getElementById('enrolledGrid');
+  if(!S.enrolled.size){g.innerHTML='<div class="empty-h"><div class="ei"></div><p>No enrollments yet.<br>Visit <strong>Course Finder</strong>.</p></div>';return;}
+  const list=[...S.enrolled].map(id=>COURSES.find(x=>x.id===id)).filter(Boolean);
+  g.innerHTML='<div class="courses-grid">'+list.map(c=>ccHTML(c)).join('')+'</div>';
+}
+
+// 
+//  VIDEO (TC9)
+// 
+function onVidChange(val){
+  if(!val)return;
+  const[cid,url]=val.split('|');
+  S.vidCourse=cid;S.vidUrl=url;
+  const c=COURSES.find(x=>x.id===cid);
+  if(c){document.getElementById('vidTitle').textContent=c.title;document.getElementById('vidCat').textContent=c.cat+'  '+c.diff+'  '+c.hrs+'h';}
+}
+function playVideo(){
+  if(!S.vidUrl){toast(' Please select a course video first.');return;}
+  const iframe=document.getElementById('vidIframe');
+  const ph=document.getElementById('videoPh');
+  iframe.src=S.vidUrl;
+  ph.classList.add('hide');
+  if(S.vidCourse)enrollCourse(S.vidCourse);
+  toast(' Video started  enable your camera to begin attention monitoring.');
+}
+
+// 
+//  CAMERA MONITORING (TC10, TC11)
+//  With smart simulation fallback
+// 
+function openCamModal(){
+  document.getElementById('camModal').classList.add('on');
+}
+function closeModal(){
+  document.getElementById('camModal').classList.remove('on');
+}
+
+async function grantCamera(){
+  closeModal();
+  const btn=document.getElementById('camBtn');
+  const cbDot=document.getElementById('cbDot');
+  const cbTxt=document.getElementById('cbTxt');
+
+  btn.disabled=true;
+  btn.textContent='Connecting...';
+
+  try{
+    let gotRealCam=false;
+
+    if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+      try{
+        const stream=await navigator.mediaDevices.getUserMedia({
+          video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},
+          audio:false
+        });
+        S.camStream=stream;
+        S.camActive=true;
+        S.simMode=false;
+        const vid=document.getElementById('camVideo');
+        vid.srcObject=stream;
+        vid.classList.add('on');
+        gotRealCam=true;
+        document.getElementById('simCanvas').classList.remove('on');
+      }catch(err){
+        console.log('Camera unavailable, fallback to simulation:', err&&err.message?err.message:err);
+      }
+    }
+
+    if(!gotRealCam){
+      S.simMode=true;
+      S.camActive=true;
+      const canvas=document.getElementById('simCanvas');
+      canvas.classList.add('on');
+      document.getElementById('camVideo').classList.remove('on');
+      const vp=document.getElementById('camViewport');
+      canvas.width=vp.offsetWidth||320;
+      canvas.height=(vp.offsetWidth||320)*0.75;
+      startSimDraw(canvas);
+      toast('Camera access unavailable - running simulation mode.');
+    }
+
+    document.getElementById('camIdleOverlay').classList.add('hide');
+    document.getElementById('scanLine').classList.add('on');
+    document.getElementById('camBar').classList.add('on');
+    cbDot.className='cbdot green';
+    cbTxt.textContent=S.simMode?'Simulation mode - attention demo':'Camera active - analysing';
+    document.getElementById('timerBox').classList.add('on');
+    document.getElementById('scoreSec').classList.add('on');
+    document.getElementById('livePill').className='live-pill live';
+    document.getElementById('livePill').innerHTML='<div class="lp-dot"></div><span>LIVE</span>';
+
+    btn.textContent='Stop Session';
+    btn.disabled=false;
+    btn.onclick=stopCamera;
+
+    startSession();
+    setFaceStateBadge(false);
+    toast((S.simMode?'Simulation: ':'')+'Attention monitoring started.');
+  }catch(err){
+    console.error('grantCamera failed:', err);
+    btn.disabled=false;
+    btn.textContent='Enable Camera & Start 10-min Session';
+    btn.onclick=openCamModal;
+    toast('Unable to start camera session. Please try again.');
+  }
+}
+
+//  CANVAS SIMULATION 
+function startSimDraw(canvas){
+  const ctx=canvas.getContext('2d');
+  // Randomise some distraction events for realism
+  S.simDistractAt=[];
+  for(let i=0;i<5;i++)S.simDistractAt.push(Math.floor(Math.random()*600+30));
+  S.simFace={x:0.22,y:0.1,w:0.56,h:0.72,vx:(Math.random()-.5)*0.002,vy:(Math.random()-.5)*0.001};
+  S.simFrame=0;
+
+  function draw(){
+    if(!S.camActive||!S.simMode){cancelAnimationFrame(S.simAnimId);return;}
+    S.simFrame++;
+    const W=canvas.width,H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+
+    // Background  dark face-cam style
+    const grad=ctx.createRadialGradient(W*.5,H*.4,0,W*.5,H*.4,W*.7);
+    grad.addColorStop(0,'#1a2840');grad.addColorStop(1,'#070f1c');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+
+    // Subtle grid
+    ctx.strokeStyle='rgba(0,196,160,0.04)';ctx.lineWidth=1;
+    for(let x=0;x<W;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+    // Move face slightly
+    const f=S.simFace;
+    const isDistractFrame=S.simDistractAt.some(a=>Math.abs(S.simFrame-a)<40);
+    if(isDistractFrame){f.vx+=(Math.random()-.5)*.015;f.vy+=(Math.random()-.5)*.01;}
+    else{f.vx*=0.88;f.vy*=0.88;f.vx+=(0.22-f.x)*.005;f.vy+=(0.1-f.y)*.003;}
+    f.x+=f.vx;f.y+=f.vy;
+    f.x=Math.max(0.05,Math.min(0.4,f.x));f.y=Math.max(0.02,Math.min(0.25,f.y));
+
+    // Draw silhouette (head + shoulders)
+    const fx=f.x*W,fy=f.y*H,fw=f.w*W,fh=f.h*H;
+    const cx2=fx+fw/2,cy2=fy+fh*0.35;
+    const headR=fw*0.32;
+    // Shoulders
+    ctx.fillStyle='#2a3d55';
+    ctx.beginPath();
+    ctx.ellipse(cx2,fy+fh*.88,fw*.55,fh*.28,0,0,Math.PI*2);ctx.fill();
+    // Head
+    ctx.fillStyle='#3a5070';
+    ctx.beginPath();ctx.arc(cx2,cy2,headR,0,Math.PI*2);ctx.fill();
+    // Face feature (eyes)
+    const eyeY=cy2-headR*.1,eyeOffset=headR*.28;
+    ctx.fillStyle='rgba(56,189,248,0.6)';
+    ctx.beginPath();ctx.ellipse(cx2-eyeOffset,eyeY,headR*.14,headR*.08,0,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(cx2+eyeOffset,eyeY,headR*.14,headR*.08,0,0,Math.PI*2);ctx.fill();
+
+    // Face detection box overlay
+    const fb=document.getElementById('faceBox');
+    const vp=document.getElementById('camViewport');
+    const vW=vp.offsetWidth,vH=vp.offsetHeight;
+    fb.style.left=(fx/W*vW)+'px';fb.style.top=(fy/H*vH)+'px';
+    fb.style.width=(fw/W*vW)+'px';fb.style.height=(fh/H*vH)+'px';
+    fb.classList.add('on');
+
+    // HUD text
+    const spd=Math.sqrt(f.vx*f.vx+f.vy*f.vy);
+    const focused=spd<0.006;
+    ctx.fillStyle=focused?'rgba(0,196,160,0.9)':'rgba(245,158,11,0.9)';
+    ctx.font=`bold ${Math.floor(W*.038)}px JetBrains Mono,monospace`;
+    ctx.fillText(focused?' FOCUSED':' DISTRACTED',W*.04,H*.06);
+    ctx.fillStyle='rgba(255,255,255,0.3)';
+    ctx.font=`${Math.floor(W*.03)}px JetBrains Mono,monospace`;
+    ctx.fillText('SIM MODE',W*.04,H*.13);
+
+    S.simAnimId=requestAnimationFrame(draw);
+  }
+  S.simAnimId=requestAnimationFrame(draw);
+}
+
+//  SESSION LOGIC 
+function startSession(){
+  S.timerSecs=600;S.readings=[];S.focusC=0;S.distC=0;S.totalF=0;
+  S.distractEvents=[];S.sessionRunning=true;S.prevFrame=null;S.lastFaceTs=Date.now();S.attnReqInFlight=false;
+  S.timerInt=setInterval(tickTimer,1000);
+  S.monInt=setInterval(S.simMode?simAnalyse:realAnalyse,900);
+}
+
+function tickTimer(){
+  S.timerSecs--;
+  const m=String(Math.floor(S.timerSecs/60)).padStart(2,'0');
+  const sec=String(S.timerSecs%60).padStart(2,'0');
+  const tv=document.getElementById('timerVal');
+  tv.textContent=m+':'+sec;
+  tv.style.color=S.timerSecs<=60?'var(--rose)':S.timerSecs<=180?'var(--amber)':'var(--teal)';
+  if(S.timerSecs<=0)stopCamera();
+}
+
+//  SIMULATION ANALYSIS 
+function simAnalyse(){
+  if(!S.sessionRunning)return;
+  S.simFrame=S.simFrame||0;
+  const f=S.simFace;
+  const spd=Math.sqrt((f.vx||0)*(f.vx||0)+(f.vy||0)*(f.vy||0));
+  const isDistractFrame=S.simDistractAt&&S.simDistractAt.some(a=>Math.abs(S.simFrame-a)<40);
+  let score,state;
+  if(isDistractFrame){
+    score=Math.max(20,45+Math.random()*20);state='distracted';
+    showAlert('warn',' Head movement detected  stay focused on the video!');
+    if(!S.distractEvents.length||Date.now()-S.distractEvents[S.distractEvents.length-1].t>5000)
+      logEvent('movement','Head movement detected');
+  }else{
+    score=Math.min(100,72+Math.random()*24);state='focused';hideAlert();
+  }
+  S.totalF++;
+  if(state==='focused')S.focusC++;else S.distC++;
+  S.readings.push(Math.round(score));
+  updateScoreUI(score,state);
+}
+
+//  REAL CAMERA ANALYSIS 
+async function realAnalyse(){
+  if(!S.sessionRunning||!S.camActive||S.attnReqInFlight)return;
+  const vid=document.getElementById('camVideo');
+  if(!vid||vid.readyState<2)return;
+
+  const W=vid.videoWidth||320,H=vid.videoHeight||240;
+  const cv=document.createElement('canvas');
+  cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d');
+  ctx.drawImage(vid,0,0,W,H);
+
+  S.attnReqInFlight=true;
+  try{
+    const idLocal=ctx.getImageData(0,0,W,H);
+    const faceLocal=detectFace(idLocal,W,H);
+    const motionLocal=detectMotion(idLocal,W,H);
+    const payload={
+      image_base64:cv.toDataURL('image/jpeg',0.62),
+      face_detected:!!faceLocal.found,
+      movement:Math.round((motionLocal.val||0)*100),
+      yaw:0,pitch:0,roll:0,
+      face_box:faceLocal.found?{x:faceLocal.x,y:faceLocal.y,w:faceLocal.w,h:faceLocal.h}:null,
+      frame_shape:{width:W,height:H}
+    };
+    const data=await apiPost('/attention',payload);
+
+    const score=Math.round(Number(data.attention_score||0));
+    const state=(data.state||'distracted').toLowerCase();
+    const faceDetected=!!(data.signals&&data.signals.face_detected);
+    const box=data.face_box;
+
+    if(faceDetected&&box&&box.w>0&&box.h>0){
+      updateFaceBox(true,Number(box.x),Number(box.y),Number(box.w),Number(box.h),W,H);
+      S.lastFaceTs=Date.now();
+    }else{
+      updateFaceBox(false,0,0,0,0,W,H);
+    }
+
+    if(state==='absent'){
+      showAlert('danger','No face detected - please return to screen.');
+      if(!S.distractEvents.length||Date.now()-S.distractEvents[S.distractEvents.length-1].t>5000)logEvent('absent','Face not detected');
+    }else if(state==='distracted'){
+      showAlert('warn','User distracted - keep focus on screen.');
+      if(!S.distractEvents.length||Date.now()-S.distractEvents[S.distractEvents.length-1].t>5000)logEvent('movement','High head movement detected');
+    }else{
+      hideAlert();
+    }
+
+    const dot=document.getElementById('cbDot');
+    const txt=document.getElementById('cbTxt');
+    if(data.status==='active'){
+      setFaceStateBadge(true);
+      dot.className='cbdot green';
+      txt.textContent='Active ('+(data.engine||'backend')+')';
+    }else if(state==='absent'){
+      setFaceStateBadge(false);
+      dot.className='cbdot red';
+      txt.textContent='Inactive - face not found';
+    }else{
+      dot.className='cbdot amber';
+      txt.textContent='Inactive - distracted';
+    }
+
+    S.totalF++;
+    if(state==='focused')S.focusC++;else S.distC++;
+    S.readings.push(score);
+    updateScoreUI(score,state);
+  }catch(err){
+    // Local fallback if backend is temporarily unavailable.
+    const id=ctx.getImageData(0,0,W,H);
+    const face=detectFace(id,W,H);
+    const motion=detectMotion(id,W,H);
+    S.totalF++;
+    let score,state;
+    if(!face.found){
+      score=15;state='absent';
+      const secs=(Date.now()-S.lastFaceTs)/1000;
+      if(secs>4){showAlert('danger','No face detected - please return to screen.');if(!S.distractEvents.length||Date.now()-S.distractEvents[S.distractEvents.length-1].t>6000)logEvent('absent','Face not detected');}
+      updateFaceBox(false,0,0,0,0,W,H);
+    }else{
+      S.lastFaceTs=Date.now();
+      updateFaceBox(true,face.x,face.y,face.w,face.h,W,H);
+      if(motion.high){score=Math.max(18,50-motion.val*70);state='distracted';showAlert('warn','Head movement detected - stay focused.');if(!S.distractEvents.length||Date.now()-S.distractEvents[S.distractEvents.length-1].t>5000)logEvent('movement','Excessive head movement');}
+      else{score=Math.min(100,72+Math.random()*24);state='focused';hideAlert();}
+    }
+    if(state==='focused')S.focusC++;else S.distC++;
+    S.readings.push(Math.round(score));
+    updateScoreUI(score,state);
+  }finally{
+    S.attnReqInFlight=false;
+  }
+}
+
+function detectFace(id,W,H){
+  const d=id.data;let sc=0,minX=W,minY=H,maxX=0,maxY=0;
+  for(let y=H*.08;y<H*.92;y+=5)for(let x=W*.08;x<W*.92;x+=5){
+    const i=(Math.floor(y)*W+Math.floor(x))*4;
+    const r=d[i],g=d[i+1],b=d[i+2];
+    const cb=-0.169*r-0.331*g+0.5*b+128;const cr=0.5*r-0.419*g-0.081*b+128;
+    if(cb>=77&&cb<=127&&cr>=130&&cr<=177){sc++;if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}
+  }
+  const ratio=sc/((W*.84*H*.84)/25);
+  return{found:ratio>0.028,x:minX,y:minY,w:Math.max(1,maxX-minX),h:Math.max(1,maxY-minY)};
+}
+function detectMotion(id,W,H){
+  if(!S.prevFrame){S.prevFrame=new Uint8ClampedArray(id.data);return{high:false,val:0};}
+  const d=id.data,p=S.prevFrame;let diff=0,n=0;
+  for(let i=0;i<d.length;i+=20){if(Math.abs(d[i]-p[i])>22)diff++;n++;}
+  S.prevFrame=new Uint8ClampedArray(d);
+  const val=diff/n;return{high:val>0.13,val};
+}
+function setFaceStateBadge(isActive){
+  const b=document.getElementById("faceStateBadge");
+  if(!b)return;
+  b.classList.add("on");
+  b.classList.remove("active","inactive");
+  if(isActive){
+    b.classList.add("active");
+    b.textContent="ACTIVE";
+  }else{
+    b.classList.add("inactive");
+    b.textContent="INACTIVE";
+  }
+}
+
+function updateFaceBox(show,x,y,w,h,W,H){
+  const fb=document.getElementById('faceBox');
+  if(!show){fb.classList.remove('on');setFaceStateBadge(false);return;}
+  fb.classList.add('on');
+  const vp=document.getElementById('camViewport');
+  const vW=vp.offsetWidth,vH=vp.offsetHeight;
+  fb.style.left=(x*vW/W)+'px';fb.style.top=(y*vH/H)+'px';
+  fb.style.width=(w*vW/W)+'px';fb.style.height=(h*vH/H)+'px';
+}
+
+function updateScoreUI(score,state){
+  const avg=S.readings.length?Math.round(S.readings.reduce((a,b)=>a+b,0)/S.readings.length):0;
+  S.attnScore=avg;
+  if(S.user)S.users[S.user.email].attnScore=avg;
+  const c=avg>=70?'var(--teal)':avg>=50?'var(--amber)':'var(--rose)';
+  const circ=2*Math.PI*40;const f=(avg/100)*circ;
+  const rf=document.getElementById('ringFg');
+  rf.setAttribute('stroke-dasharray',`${f} ${circ}`);rf.setAttribute('stroke',c.replace('var(','').replace(')','').trim());
+  // Compute actual hex for SVG
+  const colorMap={'--teal':'#00c4a0','--amber':'#f59e0b','--rose':'#f43f5e'};
+  const key=avg>=70?'--teal':avg>=50?'--amber':'--rose';
+  rf.setAttribute('stroke',colorMap[key]);
+  document.getElementById('ringNum').textContent=avg+'%';
+  document.getElementById('ringNum').style.color=c;
+  const fp=Math.round(S.focusC/Math.max(1,S.totalF)*100);
+  const dp=Math.round(S.distC/Math.max(1,S.totalF)*100);
+  document.getElementById('mFocused').textContent=fp+'%';
+  document.getElementById('mDistract').textContent=dp+'%';
+  document.getElementById('mPeak').textContent=(S.readings.length?Math.max(...S.readings):0)+'%';
+  document.getElementById('mEvents').textContent=S.distractEvents.length;
+  const dot=document.getElementById('cbDot');
+  const txt=document.getElementById('cbTxt');
+  if(state==='focused'){setFaceStateBadge(true);dot.className='cbdot green';txt.textContent=S.simMode?'Simulating: Focused student':'Focused  great!';}
+  else if(state==='absent'){setFaceStateBadge(false);dot.className='cbdot red';txt.textContent='Face not visible';}
+  else{setFaceStateBadge(false);dot.className='cbdot amber';txt.textContent=S.simMode?'Simulating: Head movement':'Head movement detected';}
+  drawChart(S.readings,colorMap[key]);
+  document.getElementById('stAttn').textContent=avg+'%';
+}
+
+function drawChart(readings,color){
+  const svg=document.getElementById('liveChart');
+  if(!readings||readings.length<2)return;
+  const W=400,H=78,p=5,n=Math.min(readings.length,70);
+  const rec=readings.slice(-n);
+  const w=(W-p*2)/(n-1);
+  const pts=rec.map((v,i)=>[p+i*w,H-p-(v/100)*(H-p*2)]);
+  const path=pts.map((pt,i)=>i===0?`M${pt[0]},${pt[1]}`:`L${pt[0]},${pt[1]}`).join(' ');
+  const area=path+` L${pts[pts.length-1][0]},${H-p} L${pts[0][0]},${H-p} Z`;
+  svg.innerHTML=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.3"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#cg)"/><path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/><circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="4" fill="${color}" filter="drop-shadow(0 0 4px ${color})"/>`;
+}
+
+function logEvent(type,msg){
+  const now=new Date();const ts=String(now.getMinutes()).padStart(2,'0')+':'+String(now.getSeconds()).padStart(2,'0');
+  S.distractEvents.push({t:Date.now(),type,msg,ts});
+  const dlog=document.getElementById('dlog');dlog.classList.add('on');
+  const row=document.createElement('div');row.className='dlog-row';
+  row.innerHTML=`<span class="dl-dot" style="background:${type==='absent'?'var(--rose)':'var(--amber)'}"></span><span class="mono" style="color:var(--t3);margin-right:4px">${ts}</span>${msg}`;
+  const hdr=dlog.querySelector('.dlog-hdr');
+  dlog.insertBefore(row,hdr?hdr.nextSibling:null);
+}
+
+function showAlert(type,msg){
+  const s=document.getElementById('alertStrip');
+  s.className='alert-strip on '+(type==='danger'?'as-danger':'as-warn');
+  s.textContent=msg;
+  clearTimeout(S._alertT);S._alertT=setTimeout(hideAlert,4000);
+}
+function hideAlert(){document.getElementById('alertStrip').className='alert-strip';}
+
+function stopCamera(){
+  S.sessionRunning=false;
+  clearInterval(S.timerInt);clearInterval(S.monInt);
+  if(S.simAnimId){cancelAnimationFrame(S.simAnimId);S.simAnimId=null;}
+  if(S.camStream){try{S.camStream.getTracks().forEach(t=>t.stop());}catch(e){}S.camStream=null;}
+  S.camActive=false;S.simMode=false;
+  const vid=document.getElementById('camVideo');
+  vid.classList.remove('on');
+  try{vid.srcObject=null;}catch(e){}
+  document.getElementById('simCanvas').classList.remove('on');
+  document.getElementById('scanLine').classList.remove('on');
+  document.getElementById('faceBox').classList.remove('on');
+  setFaceStateBadge(false);
+  document.getElementById('camIdleOverlay').classList.remove('hide');
+  document.getElementById('camBar').classList.remove('on');
+  document.getElementById('timerBox').classList.remove('on');
+  document.getElementById('livePill').className='live-pill';
+  document.getElementById('livePill').innerHTML='<div class="lp-dot"></div><span>IDLE</span>';
+  const btn=document.getElementById('camBtn');
+  btn.textContent='Enable Camera & Start 10-min Session';
+  btn.disabled=false;btn.onclick=openCamModal;
+  hideAlert();
+
+  if(S.attnScore!=null){
+    const distractPct=Math.round(S.distC/Math.max(1,S.totalF)*100);
+    apiPost('/attention',{
+      face_detected:true,
+      yaw:0,
+      pitch:0,
+      roll:0,
+      movement:Math.min(100,distractPct)
+    }).then(data=>{
+      const score=Math.round(Number(data.attention_score||S.attnScore));
+      S.attnScore=score;
+      document.getElementById('stAttn').textContent=score+'%';
+      toast('Session complete! Attention score: '+score+'%');
+    }).catch(()=>toast('Session complete! Attention score: '+S.attnScore+'%'));
+  }
+}
+
+// 
+//  QUIZ (TC12, TC13)
+// 
+function loadQuiz(cid){
+  if(!cid)return;
+
+  const course=COURSES.find(x=>x.id===cid);
+  if(!QB[cid]){
+    QB[cid]=generateQuizForCourse(course);
+  }
+
+  const qs=QB[cid];
+  if(!qs||!qs.length){toast('No quiz available for this course.');return;}
+
+  S.quiz=qs;S.qIdx=0;S.qAnswers={};S.lastCourse=cid;
+  renderQ();renderDots();
+  document.getElementById('qdotsArea').style.display='block';
+  document.getElementById('submitBtn').style.display='block';
+  document.getElementById('quizInfo').innerHTML=`<div style="padding:9px;background:var(--bg3);border-radius:8px;border:1px solid var(--b1);font-size:11px;color:var(--t2)"> <strong style="color:var(--t1)">${course?course.title:cid}</strong><br>${qs.length} questions  Multiple choice</div>`;
+  const sel=document.getElementById('quizCourseSel');
+  if(sel) sel.value=cid;
+  toast('Quiz loaded! Answer all questions then submit.');
+}
+function renderQ(){
+  const q=S.quiz[S.qIdx],T=S.quiz.length,pct=S.qIdx/T*100;
+  document.getElementById('quizMainArea').innerHTML=`
+    <div class="quiz-card">
+      <div class="qprog"><span class="qcount">Q${S.qIdx+1}</span><div class="qtrack"><div class="qfill" style="width:${pct}%"></div></div><span class="qcount">${S.qIdx+1}/${T}</span></div>
+      <div class="qtag">${q.topic}</div>
+      <div class="qtext">${q.q}</div>
+      <div class="qopts">${['A','B','C','D'].map(l=>`<button class="qopt ${S.qAnswers[q.id]===l?'sel':''}" onclick="pickA('${q.id}','${l}')"><span class="qletter">${l}</span>${q.o[l]}</button>`).join('')}</div>
+      <div class="qnav">
+        <button class="sbtn sbtn-o" style="border:1px solid var(--b2)" onclick="prevQ()" ${S.qIdx===0?'disabled':''}> Prev</button>
+        <span style="font-size:11px;color:var(--t3)">${Object.keys(S.qAnswers).length}/${T} answered</span>
+        ${S.qIdx<T-1?`<button class="sbtn sbtn-t" onclick="nextQ()">Next </button>`:`<button class="sbtn sbtn-t" onclick="submitQuiz()"> Submit</button>`}
+      </div>
+    </div>`;
+}
+function pickA(qid,l){S.qAnswers[qid]=l;renderQ();renderDots();}
+function nextQ(){if(S.qIdx<S.quiz.length-1){S.qIdx++;renderQ();}}
+function prevQ(){if(S.qIdx>0){S.qIdx--;renderQ();}}
+function renderDots(){
+  const g=document.getElementById('qdotsGrid');if(!g||!S.quiz)return;
+  g.innerHTML=S.quiz.map((q,i)=>`<div class="qdot ${i===S.qIdx?'cur':S.qAnswers[q.id]?'done':''}" onclick="S.qIdx=${i};renderQ();renderDots()">${i+1}</div>`).join('');
+}
+function submitQuiz(){
+  if(!S.quiz){toast('Please select a course and start a quiz first.');return;}
+
+  const answers={};
+  const questions=[];
+  S.quiz.forEach(q=>{
+    answers[q.id]=(S.qAnswers[q.id]||'').toLowerCase();
+    questions.push({id:q.id,correct:(q.a||'').toLowerCase(),topic:q.topic||'General'});
+  });
+
+  apiPost('/quiz',{answers,questions}).then(data=>{
+    const analysis=data.analysis||{};
+    const score=Math.round(Number(analysis.score_percentage||0));
+    const total=Number(analysis.total_questions||S.quiz.length||0);
+    const correct=Number(analysis.correct_answers||0);
+
+    S.quizScore=score;
+    S.weakTopics=Array.isArray(analysis.weak_topics)?analysis.weak_topics:[];
+    if(S.user){
+      S.users[S.user.email].quizScore=score;
+      S.users[S.user.email].weakTopics=S.weakTopics;
+    }
+
+    const tm={};
+    questions.forEach(q=>tm[q.topic]={c:0,t:0});
+    questions.forEach(q=>{
+      const ok=(answers[q.id]||'')===q.correct;
+      tm[q.topic].t++;
+      if(ok)tm[q.topic].c++;
+    });
+
+    renderResults(score,correct,total,tm);
+    document.getElementById('stQuiz').textContent=score+'%';
+    toast('Quiz submitted! Score: '+score+'%');
+  }).catch(err=>{
+    toast('Quiz API failed, using local evaluation.');
+    let correct=0;const tm={};
+    S.quiz.forEach(q=>{
+      const ua=S.qAnswers[q.id]||'';const ok=ua===q.a;if(ok)correct++;
+      if(!tm[q.topic])tm[q.topic]={c:0,t:0};
+      tm[q.topic].t++;if(ok)tm[q.topic].c++;
+    });
+    const score=Math.round(correct/S.quiz.length*100);
+    S.quizScore=score;
+    S.weakTopics=Object.keys(tm).filter(t=>tm[t].c/tm[t].t<0.6);
+    if(S.user){S.users[S.user.email].quizScore=score;S.users[S.user.email].weakTopics=S.weakTopics;}
+    renderResults(score,correct,S.quiz.length,tm);
+    document.getElementById('stQuiz').textContent=score+'%';
+  });
+}
+function renderResults(score,correct,total,tm){
+  const lvls=[{min:90,l:'Excellent',c:'#00c4a0',m:'Outstanding! You have mastered this topic.'},{min:75,l:'Good',c:'#22c55e',m:'Great understanding. Review weak areas to advance.'},{min:60,l:'Satisfactory',c:'#f59e0b',m:'Basic concepts understood. Revisit some topics.'},{min:40,l:'Needs Work',c:'#fb923c',m:'Several gaps found. Review the course material.'},{min:0,l:'Poor',c:'#f43f5e',m:'Significant gaps. Please revisit the fundamentals.'}];
+  const lv=lvls.find(l=>score>=l.min);
+  const circ=2*Math.PI*58;const f=(score/100)*circ;
+  const weak=Object.keys(tm).filter(t=>tm[t].c/tm[t].t<0.6);
+  document.getElementById('quizMainArea').innerHTML=`
+    <div class="res-card">
+      <div class="res-ring"><svg viewBox="0 0 136 136"><circle fill="none" stroke="var(--bg3)" stroke-width="8" cx="68" cy="68" r="58"/><circle fill="none" stroke="${lv.c}" stroke-width="8" stroke-linecap="round" cx="68" cy="68" r="58" stroke-dasharray="${f} ${circ}"/></svg>
+      <div class="res-inner"><span class="res-score" style="color:${lv.c}">${score}%</span><span class="res-lbl2">${correct}/${total} correct</span></div></div>
+      <div class="res-badge" style="background:${lv.c}20;color:${lv.c};border:1px solid ${lv.c}35">${lv.l}</div>
+      <p class="res-msg">${lv.m}</p>
+      ${weak.length?`<div class="gap-box"><div class="gap-lbl"> Learning Gaps Identified</div><div class="gap-chips">${weak.map(t=>`<span class="gap-chip">${t}</span>`).join('')}</div></div>`:'<div style="background:rgba(0,196,160,.07);border:1px solid rgba(0,196,160,.14);border-radius:8px;padding:10px;margin-bottom:12px;font-size:12px;color:var(--teal);text-align:center"> No significant gaps detected!</div>'}
+      <div class="topic-grid">${Object.entries(tm).map(([t,d])=>{const s=Math.round(d.c/d.t*100);const w=d.c/d.t<0.6;return`<div class="tg-row"><span>${w?'':''} ${t}</span><span class="mono" style="color:${w?'var(--rose)':'var(--green)'}">${s}%</span></div>`;}).join('')}</div>
+      <div style="display:flex;gap:9px;justify-content:center;margin-top:13px">
+        <button class="sbtn sbtn-o" style="border:1px solid var(--b2)" onclick="loadQuiz(S.lastCourse)"> Retry</button>
+        <button class="sbtn sbtn-t" onclick="showView('adaptive');setTimeout(runAdaptive,300)"> Get Adaptive Recs </button>
+      </div>
+    </div>`;
+}
+
+// 
+//  ADAPTIVE (TC14)
+// 
+function runAdaptive(){
+  const attn=S.attnScore!=null?S.attnScore:parseInt(document.getElementById('simAttn').value);
+  const quiz=S.quizScore!=null?S.quizScore:parseInt(document.getElementById('simQuiz').value);
+  const weak=S.weakTopics.length?S.weakTopics:[];
+  const overall=Math.round(attn*0.4+quiz*0.6);
+  const name=S.user?S.user.name.split(' ')[0]:'Student';
+
+  Promise.all([
+    apiPost('/recommend',{interests:((S.user&&S.user.interests)||'programming')+' '+weak.join(' ')}),
+    apiPost('/learning_path',{quiz_score:quiz,attention_score:attn,weak_topics:weak})
+  ]).then(([recData,pathData])=>{
+    const recs=((recData.recommendations||[]).map(mapApiCourseToUi)).slice(0,4);
+    const lp=pathData.learning_path||{};
+    const strategy=Array.isArray(lp.study_strategy)&&lp.study_strategy.length?lp.study_strategy:[
+      'Follow structured study sessions and revision cycles.'
+    ];
+
+    const st=overall>=80?{l:'Excellent Learner',c:'#00c4a0'}:overall>=65?{l:'Good Progress',c:'#22c55e'}:overall>=50?{l:'Needs Focus',c:'#f59e0b'}:{l:'Needs Intervention',c:'#f43f5e'};
+    const msg='Recommended difficulty: '+(lp.recommended_difficulty||'Intermediate')+'  Pace: '+(lp.learning_pace||'Balanced progression');
+    const reasons=[strategy[0],strategy[1]||strategy[0],strategy[2]||strategy[0],strategy[3]||strategy[0]];
+    const circ2=2*Math.PI*28,f2=(overall/100)*circ2;
+
+    document.getElementById('adaptContent').innerHTML=`
+      <div>
+        <div class="adapt-hdr">
+          <div class="adapt-ring-wrap">
+            <svg viewBox="0 0 66 66"><circle fill="none" stroke="var(--bg3)" stroke-width="6" cx="33" cy="33" r="28"/><circle fill="none" stroke="#00c4a0" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="28" stroke-dasharray="${f2} ${circ2}"/></svg>
+            <div class="adapt-ring-inner"><span class="adapt-ring-num">${overall}%</span></div>
+          </div>
+          <div class="adapt-info">
+            <h3>${name}'s Learning Report</h3><p>${msg}</p>
+            <div class="adapt-pills">
+              <span class="apill" style="background:rgba(0,196,160,.1);color:var(--teal);border:1px solid rgba(0,196,160,.2)">Attention: ${attn}%</span>
+              <span class="apill" style="background:rgba(56,189,248,.1);color:var(--sky);border:1px solid rgba(56,189,248,.2)">Quiz: ${quiz}%</span>
+              <span class="apill" style="background:${st.c}18;color:${st.c};border:1px solid ${st.c}30">${st.l}</span>
+            </div>
+          </div>
+        </div>
+        ${weak.length?`<div class="gap-box" style="margin-bottom:16px"><div class="gap-lbl">Learning Gaps Detected</div><div class="gap-chips">${weak.map(t=>`<span class="gap-chip">${t}</span>`).join('')}</div></div>`:''}
+        <div style="margin-bottom:12px">
+          <div style="font-size:10px;font-weight:700;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:3px">AI ADAPTIVE RECOMMENDATIONS</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:2px">Courses Selected For You</div>
+          <div style="font-size:11px;color:var(--t3)">${strategy[0]}</div>
+        </div>
+        <div class="adapt-grid">${recs.map((c,i)=>`<div class="adapt-c" onclick="showView('courses')">
+          <div class="cc-cat ${catCls(c.cat)}" style="margin-bottom:7px">${c.e} ${c.cat}</div>
+          <h4>${c.title}</h4>
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px"><span class="cc-diff ${diffCls(c.diff)}">${c.diff}</span><span style="font-size:10px;color:var(--t3)"> ${c.rating}  ${c.hrs}h</span></div>
+          <div style="font-size:11px;color:var(--t2);line-height:1.5;margin:5px 0">${c.desc}</div>
+          <div class="adapt-reason">${reasons[i]||reasons[0]}</div>
+        </div>`).join('')}</div>
+        <div style="text-align:center;margin-top:16px">
+          <button class="sbtn sbtn-o" style="border:1px solid var(--b2)" onclick="S.attnScore=null;S.quizScore=null;S.weakTopics=[];showView('dashboard')">Reset &amp; Start Over</button>
+        </div>
+      </div>`;
+
+    document.getElementById('stRecs').textContent=recs.length;
+
+    if(S.user){
+      apiPost('/save',{
+        student_id:S.user.email,
+        quiz_score:quiz,
+        attention_score:attn,
+        recommended_courses:recs.map(r=>r.title)
+      }).catch(()=>{});
+    }
+
+    toast('Adaptive recommendations generated!');
+  }).catch(()=>{
+    toast('Backend unavailable, using local adaptive logic.');
+    const q=weak.join(' ')+(quiz<60?' beginner fundamentals basics':quiz<75?' intermediate':' advanced');
+    let recs=tfidf(COURSES,q);
+    if(quiz<60)recs=recs.filter(c=>c.diff==='Beginner');
+    else if(quiz<75)recs=recs.filter(c=>c.diff!=='Advanced');
+    recs.sort((a,b)=>b.sim-a.sim);recs=recs.slice(0,4);
+    const st=overall>=80?{l:'Excellent Learner',c:'#00c4a0'}:overall>=65?{l:'Good Progress',c:'#22c55e'}:overall>=50?{l:'Needs Focus',c:'#f59e0b'}:{l:'Needs Intervention',c:'#f43f5e'};
+    const msg=overall>=80?'Outstanding focus and knowledge. Keep it up!':overall>=65?'Solid performance. A few improvements will take you further.':overall>=50?'You have the foundation but need more consistent focus.':'Significant gaps found. These adaptive courses target your needs.';
+    const reasons=[`Addresses your gap in: ${weak.slice(0,2).join(', ')||'core concepts'}.`,`Matched to your ${attn<60?'low':'current'} attention level for focused learning.`,`Builds ${quiz>=70?'advanced':'foundational'} skills progressively.`,`Aligned with your learning goals based on quiz performance.`];
+    const circ2=2*Math.PI*28,f2=(overall/100)*circ2;
+    document.getElementById('adaptContent').innerHTML=`
+      <div>
+        <div class="adapt-hdr">
+          <div class="adapt-ring-wrap">
+            <svg viewBox="0 0 66 66"><circle fill="none" stroke="var(--bg3)" stroke-width="6" cx="33" cy="33" r="28"/><circle fill="none" stroke="#00c4a0" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="28" stroke-dasharray="${f2} ${circ2}"/></svg>
+            <div class="adapt-ring-inner"><span class="adapt-ring-num">${overall}%</span></div>
+          </div>
+          <div class="adapt-info">
+            <h3>${name}'s Learning Report</h3><p>${msg}</p>
+            <div class="adapt-pills">
+              <span class="apill" style="background:rgba(0,196,160,.1);color:var(--teal);border:1px solid rgba(0,196,160,.2)">Attention: ${attn}%</span>
+              <span class="apill" style="background:rgba(56,189,248,.1);color:var(--sky);border:1px solid rgba(56,189,248,.2)">Quiz: ${quiz}%</span>
+              <span class="apill" style="background:${st.c}18;color:${st.c};border:1px solid ${st.c}30">${st.l}</span>
+            </div>
+          </div>
+        </div>
+        <div class="adapt-grid">${recs.map((c,i)=>`<div class="adapt-c" onclick="showView('courses')"><div class="cc-cat ${catCls(c.cat)}" style="margin-bottom:7px">${c.e} ${c.cat}</div><h4>${c.title}</h4><div style="display:flex;gap:6px;align-items:center;margin-bottom:3px"><span class="cc-diff ${diffCls(c.diff)}">${c.diff}</span><span style="font-size:10px;color:var(--t3)"> ${c.rating}  ${c.hrs}h</span></div><div style="font-size:11px;color:var(--t2);line-height:1.5;margin:5px 0">${c.desc}</div><div class="adapt-reason">${reasons[i]||reasons[0]}</div></div>`).join('')}</div>
+      </div>`;
+    document.getElementById('stRecs').textContent=recs.length;
+  });
+}
+
+// 
+//  INIT (TC1)
+// 
+document.addEventListener('DOMContentLoaded',()=>{
+  refreshVideoCatalog();
+  syncCoursesFromBackend();
+  refreshQuizCatalog();
+  gotoPage('home');
+  // Enter key support on auth forms
+  ['loginPass','loginEmail'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+  });
+  ['regPass'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter')doRegister();});
+  });
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,11 @@
+﻿course_id,title,description,topic,difficulty,tags
+C101,Python Fundamentals,Learn Python syntax variables loops and functions,Programming,Beginner,python coding basics
+C102,Data Structures in Python,Master lists tuples dictionaries sets and algorithmic thinking,Computer Science,Intermediate,data structures algorithms python
+C103,Intro to Machine Learning,Understand supervised and unsupervised learning with scikit-learn,Machine Learning,Intermediate,ml ai scikit-learn
+C104,Statistics for Data Science,Build strong foundations in probability distributions and inference,Mathematics,Beginner,statistics probability data science
+C105,Linear Algebra Essentials,Learn vectors matrices eigenvalues and transformations,Mathematics,Intermediate,linear algebra ml math
+C106,Deep Learning with Neural Networks,Implement neural networks and optimization techniques,Artificial Intelligence,Advanced,deep learning pytorch ai
+C107,SQL for Analysts,Query relational databases and build reports using SQL,Databases,Beginner,sql analytics data
+C108,Data Visualization with Python,Create impactful charts using matplotlib and seaborn,Data Science,Beginner,data visualization python
+C109,Computer Vision Basics,Build image processing projects using OpenCV,Computer Vision,Intermediate,opencv vision image processing
+C110,NLP Foundations,Process text and build language models,Natural Language Processing,Advanced,nlp transformers text mining
